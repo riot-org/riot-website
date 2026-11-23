@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fafaf9" />
-    <title>Riot · Codex 的开源替代</title>
+    <title>Riot · 跑在你自己机器上的 AI 编程 Agent</title>
     <meta
       name="description"
-      content="Riot 是 Codex 的开源替代：Rust 内核，任务在本机执行。带 Cursor 式工作台，以及 Claude Code 式的权限、Skills 和 Hooks。可接 OpenAI / Anthropic 兼容的模型服务。支持 macOS、Windows，也能用 Docker 部署到 Linux 服务器。"
+      content="Riot 是装在自己机器上的 AI 编程 Agent：Claude、GPT、DeepSeek、Kimi、Qwen 等模型都能接，同一个界面随时切换；Rust 内核，任务在本机执行。能查定义和引用、记住你的习惯、开 PR 修 CI，也能操作浏览器、生成文档、按计划自己跑。支持 macOS、Windows，也能用 Docker 部署到 Linux 服务器。源码公开，个人与非营利用途免费。"
     />
-    <meta property="og:title" content="Riot · Codex 的开源替代" />
+    <meta property="og:title" content="Riot · 跑在你自己机器上的 AI 编程 Agent" />
     <meta
       property="og:description"
-      content="Codex 的开源替代。Cursor 式工作台，Claude Code 式权限与扩展，模型用自己的 API，任务在本机执行。"
+      content="接任何模型、装在自己机器上的 AI 编程 Agent。代码和数据不经第三方中转，源码公开。"
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/riot-mark.png" />
@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=21" />
+    <link rel="stylesheet" href="style.css?v=23" />
     <script>
       document.documentElement.classList.add("js");
       (function () {
@@ -122,7 +122,8 @@
               ><span data-i18n="hero.badge">Rust 内核 · 本地执行</span>
             </p>
             <h1 id="hero-title">Riot<span class="brand-period">.</span></h1>
-            <p class="hero-heading" data-i18n="hero.heading">Codex 的开源替代</p>
+            <p class="hero-heading" data-i18n="hero.heading">为你所用，归你所有。</p>
+            <p class="hero-sub" data-i18n="hero.sub">能接任何模型的 AI 编程 Agent，跑在你自己的电脑或服务器上。</p>
             <div class="hero-actions">
               <a
                 class="btn btn-accent js-primary-download"
@@ -189,7 +190,7 @@
             <p class="eyebrow" data-i18n="features.eyebrow">01 / 功能</p>
             <div>
               <h2 id="features-title">
-                <span data-i18n="features.title">不只写代码。</span><br /><span
+                <span data-i18n="features.title">写代码，也不止写代码。</span><br /><span
                   class="muted-heading"
                   data-i18n="features.sub"
                   >网页、文档、定时任务也能做。</span
@@ -197,6 +198,38 @@
               </h2>
             </div>
           </div>
+          <p class="feature-group" data-i18n="group.code">写代码</p>
+          <div class="principles coding-grid">
+            <article>
+              <span>01</span>
+              <div>
+                <h3 data-i18n="code.lsp.h">代码智能</h3>
+                <p data-i18n="code.lsp.p">接本机装好的 rust-analyzer、TypeScript、pyright 语言服务器：跳转定义、查引用、看类型；改完文件，当场附上新出现的错误。</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h3 data-i18n="code.mem.h">自动记忆</h3>
+                <p data-i18n="code.mem.p">你纠正过的做法、说过的偏好，Agent 按项目记下来，下次会话自动带上。在设置里随时查看和修改。</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h3 data-i18n="code.gh.h">GitHub 闭环</h3>
+                <p data-i18n="code.gh.p">用 gh 开 PR、读 CI 失败日志并修好、逐条处理审查评论。在 PR 上回复之前，先把草稿给你看。</p>
+              </div>
+            </article>
+            <article>
+              <span>04</span>
+              <div>
+                <h3 data-i18n="code.cli.h">命令行和 CI</h3>
+                <p data-i18n="code.cli.p">riot exec 不开界面跑完一个任务就退出：可接管道、输出 JSON、带退出码，脚本和 CI 里直接用。</p>
+              </div>
+            </article>
+          </div>
+          <p class="feature-group" data-i18n="group.more">不只写代码</p>
           <div class="capability-gallery">
             <article class="capability" id="capability-remote-access">
               <div class="capability-heading">
@@ -402,14 +435,32 @@
               <article>
                 <span>02</span>
                 <div>
-                  <h3 data-i18n="sec.perm.h">六档权限</h3>
-                  <p data-i18n="sec.perm.p">
-                    从每步都问到无人值守，按任务选。不管哪一档，敏感操作都会先问你。
+                  <h3 data-i18n="sec.sandbox.h">命令沙箱</h3>
+                  <p data-i18n="sec.sandbox.p">
+                    macOS、Linux 默认开启：Agent 跑的命令只能写项目目录。Windows 在设置里装一次即可。
                   </p>
                 </div>
               </article>
               <article>
                 <span>03</span>
+                <div>
+                  <h3 data-i18n="sec.trust.h">打开项目不会自己跑代码</h3>
+                  <p data-i18n="sec.trust.p">
+                    克隆来的陌生仓库，它带的 hooks、技能和命令在你点「信任」之前不会加载。
+                  </p>
+                </div>
+              </article>
+              <article>
+                <span>04</span>
+                <div>
+                  <h3 data-i18n="sec.perm.h">六档权限</h3>
+                  <p data-i18n="sec.perm.p">
+                    从每步都问到无人值守，按任务选。除了「无人值守」，哪一档遇到敏感操作都会先问你。
+                  </p>
+                </div>
+              </article>
+              <article>
+                <span>05</span>
                 <div>
                   <h3 data-i18n="sec.crash.h">内核崩了，窗口还在</h3>
                   <p data-i18n="sec.crash.p">
@@ -418,7 +469,7 @@
                 </div>
               </article>
               <article>
-                <span>04</span>
+                <span>06</span>
                 <div>
                   <h3 data-i18n="sec.fix.h">失败了接着改</h3>
                   <p data-i18n="sec.fix.p">
@@ -495,6 +546,18 @@
                 <span aria-hidden="true">↓</span></a
               >
               <p class="dl-meta" data-os="mac"></p>
+              <p class="dl-first">
+                <span data-i18n="dl.mac.first">还没做 Apple 签名，首次打开会被系统拦下，放行一次就好。</span>
+                <a
+                  class="text-link"
+                  data-i18n-href="dl.firstHref"
+                  href="https://github.com/riot-org/Riot/blob/master/README.md#下载"
+                  target="_blank"
+                  rel="noopener"
+                  ><span data-i18n="dl.firstLink">怎么放行</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span></a
+                >
+              </p>
             </article>
             <article class="dl-card" id="dl-card-win">
               <span class="dl-recommend" data-i18n="download.recommend" hidden>为你推荐</span>
@@ -521,6 +584,18 @@
                 <span aria-hidden="true">↓</span></a
               >
               <p class="dl-meta" data-os="win"></p>
+              <p class="dl-first">
+                <span data-i18n="dl.win.first">首次运行如被 SmartScreen 拦下，点「更多信息 → 仍要运行」。</span>
+                <a
+                  class="text-link"
+                  data-i18n-href="dl.firstHref"
+                  href="https://github.com/riot-org/Riot/blob/master/README.md#下载"
+                  target="_blank"
+                  rel="noopener"
+                  ><span data-i18n="dl.firstLink">怎么放行</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span></a
+                >
+              </p>
             </article>
           </div>
           <article class="dl-server" id="dl-server">
@@ -569,7 +644,7 @@
             >
           </article>
           <div class="download-notes">
-            <p data-i18n="dl.note">个人与非营利用途免费，商业使用需另行授权。</p>
+            <p data-i18n="dl.note">源码公开，个人与非营利用途免费，商业使用需另行授权。</p>
             <a
               class="text-link"
               href="https://github.com/riot-org/Riot"
@@ -594,7 +669,7 @@
                 alt=""
               /><span>Riot</span></a
             >
-            <p data-i18n="footer.tag">Codex 的开源替代。</p>
+            <p data-i18n="footer.tag">为你所用，归你所有。</p>
           </div>
           <nav data-i18n-aria="footer.nav" aria-label="资源链接">
             <a

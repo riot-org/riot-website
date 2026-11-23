@@ -403,6 +403,15 @@ p {
   font-weight: 600;
   line-height: 1.4;
 }
+/* 口号下面一行说清楚是什么：口号负责记住，这行负责看懂。 */
+.hero-sub {
+  max-width: 640px;
+  text-wrap: balance;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
 .hero-actions {
   display: flex;
   align-items: center;
@@ -1091,6 +1100,9 @@ h2 {
     margin-top: 16px;
     font-size: 25px;
   }
+  .hero-sub {
+    font-size: 15px;
+  }
   .hero-actions {
     gap: 18px;
     margin-top: 28px;
@@ -1298,4 +1310,36 @@ h2 {
     opacity: 1;
     transform: none;
   }
+}
+
+/* 功能区分组：「写代码」四项是纯文字卡（复用安全区的编号版式），两列；
+   「不只写代码」是原来的插图墙。 */
+.feature-group {
+  font: 12px/1.6 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.coding-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  margin-bottom: 64px;
+}
+@media (max-width: 760px) {
+  .coding-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* 下载卡片里的「首次打开会被拦」：一行小字 + 链接。签名做好之后删掉。 */
+.dl-first {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.dl-first .text-link {
+  margin-left: 4px;
+  white-space: nowrap;
 }
