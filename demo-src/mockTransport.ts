@@ -1713,7 +1713,7 @@ class MockTransport implements Transport {
         return [...sessions] as T;
 
       case "create_session": {
-        const id = `demo-${Date.now()}`;
+        const id = `demo-${Date.now()}-${sessions.length + 1}`;
         const root = String(args.root || "/workspace/acme-api");
         const s = {
           id,
@@ -1736,7 +1736,6 @@ class MockTransport implements Transport {
         };
         sessions.push(s);
         histories[id] = { messages: [], pendingAsks: [] };
-        emitGlobal("sessions_changed", [...sessions]);
         return s as T;
       }
 
@@ -1745,7 +1744,6 @@ class MockTransport implements Transport {
         const idx = sessions.findIndex((s) => s.id === id);
         if (idx >= 0) sessions.splice(idx, 1);
         delete histories[id];
-        emitGlobal("sessions_changed", [...sessions]);
         return undefined as T;
       }
 
@@ -1753,7 +1751,6 @@ class MockTransport implements Transport {
         const s = sessions.find((x) => x.id === args.sessionId);
         if (s) {
           s.title = String(args.title || "") || null;
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1763,7 +1760,6 @@ class MockTransport implements Transport {
         if (s) {
           s.provider = args.provider;
           s.model = args.model;
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1772,7 +1768,6 @@ class MockTransport implements Transport {
         const s = sessions.find((x) => x.id === args.sessionId);
         if (s) {
           s.mode = args.mode;
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1781,7 +1776,6 @@ class MockTransport implements Transport {
         const s = sessions.find((x) => x.id === args.sessionId);
         if (s) {
           s.planning = Boolean(args.planning);
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1802,7 +1796,6 @@ class MockTransport implements Transport {
         const s = sessions.find((x) => x.id === args.sessionId);
         if (s) {
           s.sampling = (args.sampling as Record<string, unknown>) || {};
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1812,7 +1805,6 @@ class MockTransport implements Transport {
         if (s) {
           const v = String(args.path || "").trim();
           s.pythonVenv = v || null;
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
@@ -1822,7 +1814,6 @@ class MockTransport implements Transport {
         if (s) {
           const p = String(args.prompt || "").trim();
           s.systemPrompt = p || null;
-          emitGlobal("sessions_changed", [...sessions]);
         }
         return undefined as T;
       }
