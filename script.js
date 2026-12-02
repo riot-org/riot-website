@@ -32,13 +32,16 @@ const DOWNLOADS = {
 /** 页面文案。HTML 里的中文是没开 JavaScript 时的兜底，开了就以这里为准。 */
 const I18N = {
   zh: {
-    "meta.title": "Riot · 跑在你自己机器上的 AI 编程 Agent",
-    "meta.description": "Riot 是装在自己机器上的 AI 编程 Agent：Claude、GPT、DeepSeek、Kimi、Qwen 等模型都能接，同一个界面随时切换；Rust 内核，任务在本机执行。能查定义和引用、记住你的习惯、开 PR 修 CI，也能操作浏览器、生成文档、按计划自己跑。支持 macOS、Windows，也能用 Docker 部署到 Linux 服务器。源码公开，个人与非营利用途免费。",
-    "meta.og": "接任何模型、装在自己机器上的 AI 编程 Agent。代码和数据不经第三方中转，源码公开。",
+    "meta.title": "Riot · 强大好用的 Harness",
+    "meta.description":
+      "Riot 是装在自己机器上、强大好用的 Harness，基于 Rust 内核、自带 Chromium 浏览器和系统级命令沙箱。可接入 Claude、GPT、DeepSeek、GLM、Kimi、Qwen 与 Ollama，支持写代码、操作网页、保存交互小应用、定时任务与 Linux 服务器 Docker 部署。源码公开，个人与非营利用途免费。",
+    "meta.og":
+      "强大好用的本地 Harness，支持接入任何模型，自带 Chromium 浏览器和系统级命令沙箱，数据不经第三方中转，源码公开。",
     skip: "跳到主要内容",
     "nav.home": "Riot 首页",
     "nav.primary": "主导航",
     "nav.features": "功能",
+    "nav.security": "安全",
     "nav.mobile": "移动端导航",
     "nav.download": "下载 Riot",
     "nav.downloadShort": "下载",
@@ -46,105 +49,128 @@ const I18N = {
     "menu.close": "关闭菜单",
     "lang.group": "语言",
     "footer.home": "回到 Riot 首页",
-    "hero.badge": "Rust 内核 · 本地执行",
-    "hero.heading": "为你所用，归你所有。",
-    "hero.sub": "能接任何模型的 AI 编程 Agent，跑在你自己的电脑或服务器上。",
+    "hero.badge": "Rust 内核 · 本机执行 · 自带浏览器与沙箱",
+    "hero.heading": "强大好用的 Harness",
+    "hero.sub": "接任意模型，在自己机器上写代码、操网页、跑任务。",
     "hero.download": "下载 Riot",
-    "hero.see": "看看能做什么",
+    "hero.see": "查看功能",
     "hero.meta": "macOS · Windows · Linux 服务器",
-    "hero.imgAlt": "Riot 工作空间：项目会话、对话、终端与代码变更面板。",
+    "hero.demoHint": "在线交互预览",
+    "hero.demoFull": "全屏打开",
+    "hero.demoTitle": "Riot 工作空间交互预览",
     "hero.caption": "Riot 工作空间界面",
     "models.aria": "支持的模型服务",
     "models.label": "可接入",
-    "features.eyebrow": "01 / 功能",
-    "features.title": "写代码，也不止写代码。",
-    "features.sub": "网页、文档、定时任务也能做。",
-    "dl.firstHref": "https://github.com/riot-org/Riot/blob/master/README.md#下载",
-    "dl.firstLink": "怎么放行",
-    "dl.win.first": "首次运行如被 SmartScreen 拦下，点「更多信息 → 仍要运行」。",
-    "dl.mac.first": "还没做 Apple 签名，首次打开会被系统拦下，放行一次就好。",
-    "sec.trust.p": "克隆来的陌生仓库，它带的 hooks、技能和命令在你点「信任」之前不会加载。",
-    "sec.trust.h": "打开项目不会自己跑代码",
-    "sec.sandbox.p": "macOS、Linux 默认开启：Agent 跑的命令只能写项目目录。Windows 在设置里装一次即可。",
-    "sec.sandbox.h": "命令沙箱",
-    "code.cli.p": "riot exec 不开界面跑完一个任务就退出：可接管道、输出 JSON、带退出码，脚本和 CI 里直接用。",
-    "code.cli.h": "命令行和 CI",
-    "code.gh.p": "用 gh 开 PR、读 CI 失败日志并修好、逐条处理审查评论。在 PR 上回复之前，先把草稿给你看。",
-    "code.gh.h": "GitHub 闭环",
-    "code.mem.p": "你纠正过的做法、说过的偏好，Agent 按项目记下来，下次会话自动带上。在设置里随时查看和修改。",
-    "code.mem.h": "自动记忆",
-    "code.lsp.p": "接本机装好的 rust-analyzer、TypeScript、pyright 语言服务器：跳转定义、查引用、看类型；改完文件，当场附上新出现的错误。",
-    "code.lsp.h": "代码智能",
-    "group.more": "不只写代码",
-    "group.code": "写代码",
-    "cap.remote.h": "远程连接",
-    "cap.remote.alt": "远程连接示意：手机浏览器与桌面 Riot 同步同一个会话和终端",
-    "cap.remote.h4": "在手机上接着用桌面上的会话",
-    "cap.remote.p":
-      "用手机或另一台电脑的浏览器连上正在运行的 Riot，会话、终端和浏览器面板保持同步。任务还在原来那台机器上跑。",
-    "cap.multi.h": "多 Agent 协作",
-    "cap.multi.alt": "多 Agent 协作示意：主任务把检索、分析与实现分给三个子 Agent",
-    "cap.multi.h4": "大任务拆给多个 Agent 分头做",
-    "cap.multi.p":
-      "检索、分析、实现分给不同的子 Agent 在后台跑，主任务负责协调，结果回到同一个工作空间。",
-    "cap.schedule.h": "定时任务",
-    "cap.schedule.alt": "定时任务示意：按每日、工作日、每周或延时编排的任务列表",
-    "cap.schedule.h4": "让任务按时间表自己跑",
-    "cap.schedule.p":
-      "可以设成每天、工作日、每周或指定时间，也可以延时触发。错过的运行会自动补上。",
-    "cap.docs.h": "文档能力",
-    "cap.docs.alt": "文档能力示意：一句需求生成 Word、Excel、PPT 与 PDF",
-    "cap.docs.h4": "直接生成 Word、Excel、PPT 和 PDF",
-    "cap.docs.p": "新建和修改都行。装上文档运行时后，公式计算、排版渲染和检查也在本机完成。",
+    "harness.eyebrow": "01 / Harness",
+    "harness.title": "模型再强，跑不稳也白搭。",
+    "harness.sub": "上下文、进程隔离、多模型适配，都在 Rust 内核里做实了。",
+    "h.ctx.h": "上下文与费用可控",
+    "h.ctx.p":
+      "快到窗口上限时自动压缩，工具按需加载，超长终端输出先裁剪再送给模型。侧边圆环实时显示各类内容占比和当前会话花费。",
+    "h.recover.h": "内核独立进程，断了不丢现场",
+    "h.recover.p":
+      "流式输出中途断连自动重发，工具报错原样回传给模型继续修。Rust 内核与前端窗口分进程运行，内核异常退出不会带崩界面，发下一条消息自动拉起。",
+    "h.models.h": "多模型原生适配，会话中途可切",
+    "h.models.p":
+      "同时支持 Anthropic 和 OpenAI 兼容协议，针对 DeepSeek 等模型单独调过提示词与参数。思考力度和识图能力按模型配置，会话中途换模型也不丢上下文。",
+    "h.ask.h": "Plan 规划与人工接管",
+    "h.ask.p":
+      "大改动先切 Plan 模式只读调研、写方案，批准后再改文件。遇到需要拿主意的分叉，回合自动挂起并在对话里给出选项，你拍板后继续执行。",
+    "features.eyebrow": "02 / 功能",
+    "features.title": "以写代码为核心，",
+    "features.sub": "也覆盖浏览器操作、小应用与无人值守运行。",
+    "group.code": "核心开发工作流",
+    "code.lsp.h": "代码智能（LSP）",
+    "code.lsp.p":
+      "直接复用本机装好的 rust-analyzer、TypeScript、pyright 语言服务器，查定义、找引用、看类型。改文件前核对原文，改完立刻把新增报错回传给模型当场修掉。",
+    "code.fork.h": "分叉、Worktree 与文件回退",
+    "code.fork.p":
+      "想换方案试试，从任意一条消息分叉出新会话，可选放进独立的 git worktree 互不干扰；改坏了直接把文件退回到任意一步之前。",
+    "code.gh.h": "GitHub PR 与 CI 闭环",
+    "code.gh.p":
+      "调用 gh 开 PR、拉取失败的 CI 日志定位修复、逐条处理 Review 评论。在 PR 上发回复之前，先把草稿给你确认。",
+    "code.mem.h": "按项目自动记忆",
+    "code.mem.p":
+      "你纠正过的做法和项目规范会按仓库记下来，下次会话自动带上。所有记忆条目都在设置里可见、可改、可删。",
+    "code.rich.h": "可交互的富输出",
+    "code.rich.p":
+      "回答里的 HTML 和 SVG 组件直接渲染交互；代码块里的命令一键执行，补丁一键应用到文件，公式用 KaTeX 排版。",
+    "code.cli.h": "命令行、CI 与扩展生态",
+    "code.cli.p":
+      "riot exec 不开界面跑完任务就退出，支持管道输入、JSON 事件流和标准退出码，直接接脚本或 CI。同时支持 MCP、Skills、插件、Hooks 与斜杠命令扩展。",
+    "group.more": "桌面与服务器延伸能力",
+    "cap.apps.h": "本地小应用",
+    "cap.apps.alt": "应用示意：存下来的小工具排在应用库里，一句话就能接着改",
+    "cap.apps.h4": "把回答里的交互组件存成长期工具",
+    "cap.apps.p":
+      "回答里的 HTML/SVG 组件点一下「存为应用」即可常驻应用库。需要加功能直接说一句让 Riot 接着改，改坏了一步撤销；支持挂后台服务、显示菜单栏状态，也能导出发给别人。",
     "cap.browser.h": "内置浏览器",
     "cap.browser.alt": "内置浏览器示意：Agent 在页面中导航、填表与点击，步骤同步显示",
-    "cap.browser.h4": "Agent 操作网页，你在旁边看着",
+    "cap.browser.h4": "自带 Chromium，页面操作全程可见",
     "cap.browser.p":
-      "内置 Chromium。导航、点击、填表、截图、执行 JavaScript 都能在对话里调用，每一步都显示在浏览器面板上。",
-    "cap.dom.h": "DOM 拾取",
-    "cap.dom.alt": "DOM 拾取示意：点选页面按钮，选择器作为上下文进入对话",
-    "cap.dom.h4": "点一下元素，告诉 Agent 改哪里",
-    "cap.dom.p": "悬停高亮，点击选中，元素的选择器和结构会附进对话。",
-    "cap.server.h": "服务器部署",
+      "内置完整 Chromium，导航、点击、填表、截图、执行 JS 都在侧边面板实时可见。想改页面上某个位置，直接点选元素，DOM 结构和选择器自动附进对话。",
+    "cap.multi.h": "多 Agent 协作",
+    "cap.multi.alt": "多 Agent 协作示意：主任务把检索、分析与实现分给三个子 Agent",
+    "cap.multi.h4": "把大任务拆给后台子 Agent 并行跑",
+    "cap.multi.p":
+      "主任务把代码检索、日志分析与实现拆给多个子 Agent 在后台并行推进，结果汇总回同一个工作空间。",
+    "cap.remote.h": "远程连接",
+    "cap.remote.alt": "远程连接示意：手机浏览器与桌面 Riot 同步同一个会话和终端",
+    "cap.remote.h4": "用手机或另一台设备的浏览器续接桌面会话",
+    "cap.remote.p":
+      "离开工位时用手机或另一台电脑连上正在运行的桌面端 Riot，对话、终端和浏览器面板实时同步，任务仍在原机器执行。",
+    "cap.server.h": "Linux 服务器部署",
     "cap.server.alt":
       "服务器部署示意：用 Docker 在 Linux 服务器上运行 riot-server，再用浏览器访问",
-    "cap.server.h4": "部署到服务器，24 小时不下线",
+    "cap.server.h4": "Docker 无界面运行，合上电脑继续干活",
     "cap.server.p":
-      "电脑合上了，任务照样在跑。把 Riot 部署到 Linux 服务器（Docker 镜像，x86_64 / arm64），配合定时任务按计划自己干活；想看进度或接着聊，用手机或电脑的浏览器随时连上去。",
-    "cap.pentest.h": "安全渗透",
+      "提供 x86_64 / arm64 的 riot-server Docker 镜像，配合定时任务在服务器上持续运行；需要看进度或介入时用浏览器通过隧道或反代连上去。",
+    "cap.schedule.h": "定时任务",
+    "cap.schedule.alt": "定时任务示意：按每日、工作日、每周或延时编排的任务列表",
+    "cap.schedule.h4": "按计划自动执行，错过会补跑",
+    "cap.schedule.p":
+      "支持每日、工作日、每周、指定时间或延时触发；机器休眠错过的任务恢复后会自动补上，也可配置跳过时段。",
+    "cap.docs.h": "本地文档处理",
+    "cap.docs.alt": "文档能力示意：一句需求生成 Word、Excel、PPT 与 PDF",
+    "cap.docs.h4": "直接生成和修改 Word、Excel、PPT 与 PDF",
+    "cap.docs.p":
+      "支持新建与改写常见办公文档；安装文档运行时后，公式重算、排版渲染和结果检查全部在本机完成。",
+    "cap.pentest.h": "授权安全测试",
     "cap.pentest.alt":
       "安全渗透示意：只对授权范围内的站点测试，结果整理成按严重度排序的报告",
-    "cap.pentest.h4": "专门为安全渗透做过优化",
+    "cap.pentest.h4": "内置 Web 安全测试工具与严重度报告",
     "cap.pentest.p":
-      "内置爬取、Fuzz、密钥泄露扫描等渗透工具，发现按严重度整理成带证据和修复建议的报告。渗透动作只打你授权过的目标，范围外即使开了「全部放行」也会先问你。",
-    "security.eyebrow": "02 / 安全",
-    "security.line1": "执行什么，",
-    "security.line2": "由你批准。",
-    "sec.data.h": "数据去向",
-    "sec.data.p": "工具在本机运行。用远程模型时，任务需要的上下文会发给你配置的模型服务。",
-    "sec.perm.h": "六档权限",
-    "sec.perm.p": "从每步都问到无人值守，按任务选。除了「无人值守」，哪一档遇到敏感操作都会先问你。",
-    "sec.crash.h": "内核崩了，窗口还在",
-    "sec.crash.p": "Agent 内核和界面是两个进程。内核出错时窗口照常可用，不用重开。",
-    "sec.fix.h": "失败了接着改",
-    "sec.fix.p": "工具执行失败时，报错会回到对话里，Agent 根据报错继续修正。",
-    "perm.caption": "权限请求示意",
-    "perm.wait": "等待确认",
-    "perm.title": "执行这条命令？",
-    "perm.body": "Agent 想运行项目测试。",
-    "perm.path": "工作目录 · ~/code/my-project",
-    "perm.aria": "应用内可选的授权范围",
-    "perm.deny": "拒绝",
-    "perm.once": "允许一次",
-    "perm.session": "本会话允许",
-    "download.eyebrow": "03 / 下载",
-    "download.title": "装到你的电脑上",
+      "可选启用爬取、Fuzz 与密钥泄露扫描，输出带证据和修复建议的按严重度排序报告。动作严格限制在授权域名内，越界目标即使开了「全部放行」也会先拦下确认。",
+    "security.eyebrow": "03 / 安全",
+    "security.line1": "在自己机器上跑命令，",
+    "security.line2": "先把边界划清楚。",
+    "sec.data.h": "数据直连模型，无第三方中转",
+    "sec.data.p":
+      "文件读写与命令执行都在本机完成；使用远程模型时，仅把当前任务所需上下文发给你自己配置的模型服务。",
+    "sec.sandbox.h": "三平台系统级命令沙箱",
+    "sec.sandbox.p":
+      "macOS 和 Linux 默认开启沙箱，限制 Agent 运行的命令只能写入项目目录；Windows 可在设置里一键安装系统沙箱。",
+    "sec.trust.h": "陌生仓库先确认再加载",
+    "sec.trust.p":
+      "克隆来的陌生项目，其自带的 hooks、技能和自定义命令在你点「信任此项目」之前不会加载，避免打开目录就执行任意代码。",
+    "sec.perm.h": "三档权限，沙箱兜底",
+    "sec.perm.p":
+      "每次询问、自动、全部放行按任务切换。「自动」模式只在命令沙箱生效时才直接执行命令，没有沙箱保护照常弹窗问你。",
+    "sec.apps.h": "小应用声明式权限隔离",
+    "sec.apps.p":
+      "保存的应用跑在隔离沙箱页中，可访问域名和后台服务能力都写在声明里；导入他人分享的应用必须先过权限确认页。",
+    "sec.exec.h": "无头模式默认拒绝越权",
+    "sec.exec.p":
+      "通过 riot exec 在脚本或 CI 里无人值守运行时，本该由人确认的操作一律拒绝并告知模型，退出前在 stderr 列出所有被拒项。",
+    "download.eyebrow": "04 / 下载",
+    "download.title": "下载 Riot",
     "download.detect": "选择你的系统。",
     "download.recommend": "为你推荐",
-    "dl.mac.desc": "拖进「应用程序」，填上模型 API Key 就能用。",
+    "dl.mac.desc": "已完成 Apple 签名公证。拖进「应用程序」，填上模型 API Key 即可使用。",
     "dl.mac.btn": "下载 macOS 版",
-    "dl.win.desc": "运行安装程序，填上模型 API Key 就能用。",
+    "dl.win.desc": "运行安装程序，填上模型 API Key 即可使用。",
     "dl.win.btn": "下载 Windows 版",
+    "dl.win.first": "首次运行如被 SmartScreen 拦下，点「更多信息 → 仍要运行」。",
     "dl.linux.h": "Linux 服务器",
     "dl.linux.sub": "Docker 镜像 · x86_64 / arm64",
     "dl.copy": "复制",
@@ -164,20 +190,23 @@ const I18N = {
     "os.mac.note": "macOS 版只支持 Apple Silicon（M1 及之后的芯片），Intel Mac 无法运行。",
     "os.win.note": "Windows 安装包适用于 x64 设备。",
     size: "约 {n} MB",
-    "footer.tag": "为你所用，归你所有。",
+    "footer.tag": "强大好用的 Harness。",
     "footer.nav": "资源链接",
     "footer.arch": "架构文档",
     "footer.releases": "更新日志",
     "footer.security": "安全设计",
   },
   en: {
-    "meta.title": "Riot · The AI coding agent that runs on your own machine",
-    "meta.description": "Riot is an AI coding agent that runs on your own machine and works with any model: Claude, GPT, DeepSeek, Kimi, Qwen and more, switchable in the same window. A Rust core runs tasks locally. It finds definitions and references, remembers how you work, opens PRs and fixes CI, and also drives a browser, writes documents, and runs on a schedule. macOS, Windows, and a Docker image for Linux servers. Source-available, free for personal and noncommercial use.",
-    "meta.og": "An AI coding agent that works with any model and runs on your own machine. No third-party relay; source-available.",
+    "meta.title": "Riot · A powerful, easy-to-use harness",
+    "meta.description":
+      "Riot is a powerful, easy-to-use local harness with a Rust core, built-in Chromium browser, and OS-level command sandbox. Connect Claude, GPT, DeepSeek, GLM, Kimi, Qwen, or Ollama to edit code, drive web pages, save interactive tools as local apps, run scheduled tasks, or deploy on a Linux server with Docker. Source-available, free for personal and noncommercial use.",
+    "meta.og":
+      "A powerful, easy-to-use local harness for any model, with built-in Chromium and an OS-level command sandbox. No third-party relay; source-available.",
     skip: "Skip to content",
     "nav.home": "Riot home",
     "nav.primary": "Primary",
     "nav.features": "Features",
+    "nav.security": "Security",
     "nav.mobile": "Mobile",
     "nav.download": "Download",
     "nav.downloadShort": "Download",
@@ -185,117 +214,136 @@ const I18N = {
     "menu.close": "Close menu",
     "lang.group": "Language",
     "footer.home": "Back to Riot home",
-    "hero.badge": "Rust core · Runs locally",
-    "hero.heading": "Yours to choose. Yours to keep.",
-    "hero.sub": "An AI coding agent for any model, running on your own computer or server.",
+    "hero.badge": "Rust core · Local execution · Built-in browser & sandbox",
+    "hero.heading": "A powerful, easy-to-use harness.",
+    "hero.sub":
+      "Connect any model to code, browse, and run tasks on your own machine.",
     "hero.download": "Download Riot",
-    "hero.see": "See what it does",
+    "hero.see": "See features",
     "hero.meta": "macOS · Windows · Linux server",
-    "hero.imgAlt":
-      "Riot workspace: project sessions, chat, terminal, and the code changes panel.",
+    "hero.demoHint": "Live Preview",
+    "hero.demoFull": "Open fullscreen",
+    "hero.demoTitle": "Riot workspace interactive preview",
     "hero.caption": "Riot workspace",
     "models.aria": "Supported model providers",
     "models.label": "Works with",
-    "features.eyebrow": "01 / Features",
-    "features.title": "Code, and more than code.",
-    "features.sub": "Web pages, documents, and scheduled tasks too.",
-    "dl.firstHref": "https://github.com/riot-org/Riot/blob/master/README.en.md#download",
-    "dl.firstLink": "How to allow it",
-    "dl.win.first": "If SmartScreen blocks the first run, click More info → Run anyway.",
-    "dl.mac.first": "Not yet signed by Apple, so macOS blocks the first launch. Allow it once.",
-    "sec.trust.p": "A cloned repository's own hooks, skills, and commands don't load until you click Trust.",
-    "sec.trust.h": "Opening a project runs nothing",
-    "sec.sandbox.p": "On by default on macOS and Linux: commands the agent runs can only write to the project. On Windows, install it once in Settings.",
-    "sec.sandbox.h": "Command sandbox",
-    "code.cli.p": "riot exec runs one task without a UI and exits: pipes in, JSON out, real exit codes. Use it straight from scripts and CI.",
-    "code.cli.h": "Command line and CI",
-    "code.gh.p": "Opens PRs with gh, fixes failing CI from its logs, and works through review comments. Replies on the PR are shown to you as drafts first.",
-    "code.gh.h": "GitHub loop",
-    "code.mem.p": "Corrections you made and preferences you stated are saved per project and loaded into later sessions. Review and edit them in Settings.",
-    "code.mem.h": "Auto memory",
-    "code.lsp.p": "Uses the rust-analyzer, TypeScript, or pyright language server on your machine to go to definitions, find references, and show types. New errors are attached right after each edit.",
-    "code.lsp.h": "Code intelligence",
-    "group.more": "Beyond code",
-    "group.code": "Coding",
-    "cap.remote.h": "Remote access",
-    "cap.remote.alt":
-      "Remote access: a phone browser and desktop Riot share one session and terminal",
-    "cap.remote.h4": "Pick up a desktop session on your phone",
-    "cap.remote.p":
-      "Open a running Riot from a phone or another computer's browser. The session, terminal, and browser panel stay in sync. The task keeps running on the original machine.",
-    "cap.multi.h": "Multi-agent",
-    "cap.multi.alt":
-      "Multi-agent: the main task splits search, analysis, and implementation across three sub-agents",
-    "cap.multi.h4": "Split a large task across agents",
-    "cap.multi.p":
-      "Search, analysis, and implementation run on background sub-agents. The main task coordinates, and the results come back to the same workspace.",
-    "cap.schedule.h": "Schedules",
-    "cap.schedule.alt":
-      "Schedules: a task list set to daily, weekdays, weekly, or delayed",
-    "cap.schedule.h4": "Let tasks run on a timetable",
-    "cap.schedule.p":
-      "Daily, weekdays, weekly, or a set time. You can also delay a run. Missed runs are caught up.",
-    "cap.docs.h": "Documents",
-    "cap.docs.alt":
-      "Documents: one request produces Word, Excel, PowerPoint, and PDF",
-    "cap.docs.h4": "Create Word, Excel, PowerPoint, and PDF",
-    "cap.docs.p":
-      "Create or edit. With the document runtime installed, formulas, layout, and checks happen on your machine.",
+    "harness.eyebrow": "01 / Harness",
+    "harness.title": "Good models still fail in a weak harness.",
+    "harness.sub":
+      "Context, process isolation, and model adapters handled in the Rust core.",
+    "h.ctx.h": "Context and cost visibility",
+    "h.ctx.p":
+      "Compacts automatically near the context limit, loads tools on demand, and trims long terminal output before sending it to the model. The context ring breaks down token usage and session cost.",
+    "h.recover.h": "Isolated kernel and crash recovery",
+    "h.recover.p":
+      "Cut-off streams retry automatically and tool errors feed back into the turn. The Rust kernel and UI window run as separate processes—if the kernel crashes, the window stays open and the next message restarts it.",
+    "h.models.h": "Multi-model adapters, switchable mid-session",
+    "h.models.p":
+      "Supports Anthropic and OpenAI-compatible APIs, with prompts and parameters tuned for models like DeepSeek. Configure reasoning effort and vision per model, and switch models mid-session without losing context.",
+    "h.ask.h": "Plan mode and explicit handoffs",
+    "h.ask.p":
+      "Switch to Plan mode to inspect code and draft a plan without modifying files until you approve. When a decision is yours, the turn pauses with options in chat and resumes once you pick.",
+    "features.eyebrow": "02 / Features",
+    "features.title": "Built for software engineering,",
+    "features.sub": "with browser automation, local apps, and unattended runs.",
+    "group.code": "Core coding workflow",
+    "code.lsp.h": "Code intelligence (LSP)",
+    "code.lsp.p":
+      "Uses your local rust-analyzer, TypeScript, or pyright server for definitions, references, and types. Edits are verified against the file first, and new diagnostics go straight back to the model to fix.",
+    "code.fork.h": "Fork, worktrees, and file rewind",
+    "code.fork.p":
+      "Try an alternate approach by forking from any message, optionally in an isolated git worktree. If an edit goes sideways, roll files back to before any step.",
+    "code.gh.h": "GitHub PR and CI loop",
+    "code.gh.p":
+      "Uses gh to open PRs, read failing CI logs and fix them, and work through review comments. Any PR reply is shown as a draft before posting.",
+    "code.mem.h": "Per-project memory",
+    "code.mem.p":
+      "Corrections and project conventions are saved per repository and loaded into future sessions. Every entry can be inspected, edited, or deleted in Settings.",
+    "code.rich.h": "Interactive output",
+    "code.rich.p":
+      "HTML and SVG widgets render live inside chat. Run command blocks in one click, apply diff patches directly to files, and read math typeset with KaTeX.",
+    "code.cli.h": "CLI, CI, and extensions",
+    "code.cli.p":
+      "riot exec runs a single task headless with pipe input, JSON event output, and standard exit codes for scripts and CI. Extend the workflow with MCP, skills, plugins, hooks, and slash commands.",
+    "group.more": "Beyond the editor",
+    "cap.apps.h": "Local apps",
+    "cap.apps.alt": "Apps: saved tools in the app library, updated with one sentence",
+    "cap.apps.h4": "Save generated widgets as reusable tools",
+    "cap.apps.p":
+      "Click Save as app on any interactive widget to keep it in your library. Ask Riot to iterate on it anytime with one-step undo. Apps can run a background service, show menu bar status, and export for sharing.",
     "cap.browser.h": "Built-in browser",
     "cap.browser.alt":
       "Built-in browser: the agent navigates, fills forms, and clicks, with each step shown",
-    "cap.browser.h4": "The agent uses the web. You watch.",
+    "cap.browser.h4": "Embedded Chromium with element picking",
     "cap.browser.p":
-      "A built-in Chromium. Navigate, click, fill forms, take screenshots, and run JavaScript from the chat. Each step shows in the browser panel.",
-    "cap.dom.h": "DOM picker",
-    "cap.dom.alt":
-      "DOM picker: click a button on the page and its selector goes into the chat",
-    "cap.dom.h4": "Click an element to say what to change",
-    "cap.dom.p":
-      "Hover to highlight, click to select. The selector and structure are attached to the chat.",
-    "cap.server.h": "Server deploy",
+      "Built-in Chromium lets the agent navigate, click, fill forms, take screenshots, and run JS right in the side panel. Click any page element to attach its DOM structure and selector directly to chat.",
+    "cap.multi.h": "Multi-agent",
+    "cap.multi.alt":
+      "Multi-agent: the main task splits search, analysis, and implementation across three sub-agents",
+    "cap.multi.h4": "Fan out subtasks to background sub-agents",
+    "cap.multi.p":
+      "The main task delegates search, analysis, and implementation to background sub-agents and merges their results back into the same workspace.",
+    "cap.remote.h": "Remote access",
+    "cap.remote.alt":
+      "Remote access: a phone browser and desktop Riot share one session and terminal",
+    "cap.remote.h4": "Continue a desktop session from another browser",
+    "cap.remote.p":
+      "Connect to a running desktop Riot instance from your phone or another machine. Chat, terminal, and browser panels stay in sync while execution remains on the host.",
+    "cap.server.h": "Linux server deploy",
     "cap.server.alt":
       "Server deploy: run riot-server with Docker on a Linux server, then open it in a browser",
-    "cap.server.h4": "Deploy it, and it stays up",
+    "cap.server.h4": "Headless Docker image for 24/7 runs",
     "cap.server.p":
-      "Close the laptop and the task keeps running. Deploy Riot on a Linux server (Docker image, x86_64 / arm64) and pair it with schedules. Check progress or keep talking from a phone or computer browser.",
-    "cap.pentest.h": "Security testing",
+      "Run headless riot-server via Docker (x86_64 / arm64) and pair it with schedules. Connect from any browser over SSH tunnel or reverse proxy whenever you want to check in.",
+    "cap.schedule.h": "Scheduled tasks",
+    "cap.schedule.alt":
+      "Schedules: a task list set to daily, weekdays, weekly, or delayed",
+    "cap.schedule.h4": "Run recurring or delayed jobs automatically",
+    "cap.schedule.p":
+      "Schedule daily, weekday, weekly, fixed-time, or delayed runs. Missed runs are caught up automatically, with optional skip windows.",
+    "cap.docs.h": "Local documents",
+    "cap.docs.alt":
+      "Documents: one request produces Word, Excel, PowerPoint, and PDF",
+    "cap.docs.h4": "Create and edit Word, Excel, PowerPoint, and PDF",
+    "cap.docs.p":
+      "Create or update office files from the same workspace. With the local document runtime installed, formula evaluation, layout rendering, and checks all run on your machine.",
+    "cap.pentest.h": "Authorized security testing",
     "cap.pentest.alt":
       "Security testing: only authorized sites are tested, and findings are a report sorted by severity",
-    "cap.pentest.h4": "Built for security testing",
+    "cap.pentest.h4": "Built-in web security scans with scoped guards",
     "cap.pentest.p":
-      "Built-in crawl, fuzz, and secret-leak scans. Findings become a report sorted by severity, with evidence and fixes. Tests only hit targets you authorized. Outside that scope, Riot still asks even if you turned on allow-all.",
-    "security.eyebrow": "02 / Security",
-    "security.line1": "What runs",
-    "security.line2": "is up to you.",
-    "sec.data.h": "Where data goes",
+      "Optional crawl, fuzz, and secret-leak scanning that outputs severity-sorted reports with evidence and remediation notes. Requests stay strictly within authorized targets—out-of-scope hosts still prompt even in Allow-all mode.",
+    "security.eyebrow": "03 / Security",
+    "security.line1": "Local execution,",
+    "security.line2": "with clear boundaries.",
+    "sec.data.h": "Direct to your model provider",
     "sec.data.p":
-      "Tools run on your machine. With a remote model, the context a task needs is sent to the model service you configured.",
-    "sec.perm.h": "Six permission levels",
-    "sec.perm.p": "From ask-every-step to unattended, pick a level per task. Every level except Unattended still asks before sensitive actions.",
-    "sec.crash.h": "If the kernel crashes, the window stays",
-    "sec.crash.p":
-      "The agent kernel and the window are two processes. If the kernel fails, the window stays usable.",
-    "sec.fix.h": "Failures come back into the chat",
-    "sec.fix.p":
-      "When a tool fails, the error comes back into the chat and the agent keeps going from it.",
-    "perm.caption": "Permission prompt",
-    "perm.wait": "Waiting",
-    "perm.title": "Run this command?",
-    "perm.body": "The agent wants to run the project tests.",
-    "perm.path": "Working directory · ~/code/my-project",
-    "perm.aria": "Choices in the app",
-    "perm.deny": "Deny",
-    "perm.once": "Allow once",
-    "perm.session": "Allow for this session",
-    "download.eyebrow": "03 / Download",
-    "download.title": "Install on your computer",
+      "Tools run locally on your machine. When using a remote model, only the context needed for the task is sent to the API provider you configured.",
+    "sec.sandbox.h": "OS-level command sandbox",
+    "sec.sandbox.p":
+      "On by default on macOS and Linux, restricting agent commands to write only inside the project directory. On Windows, install the OS sandbox once in Settings.",
+    "sec.trust.h": "Project trust gate",
+    "sec.trust.p":
+      "Hooks, skills, and commands bundled in a cloned repository do not load until you click Trust, preventing untrusted repos from running code on open.",
+    "sec.perm.h": "Three permission modes",
+    "sec.perm.p":
+      "Pick Ask every time, Auto, or Allow all per task. Auto runs commands directly only when the sandbox is active; without it, Riot still prompts.",
+    "sec.apps.h": "Sandboxed local apps",
+    "sec.apps.p":
+      "Saved apps run in a sandboxed page with allowed domains and background services declared up front. Imported apps require reviewing that manifest before opening.",
+    "sec.exec.h": "Fail-safe headless CI",
+    "sec.exec.p":
+      "When riot exec runs unattended in scripts or CI, any action that would require approval is denied, reported back to the model, and summarized on stderr before exit.",
+    "download.eyebrow": "04 / Download",
+    "download.title": "Download Riot",
     "download.detect": "Choose your system.",
     "download.recommend": "Recommended",
-    "dl.mac.desc": "Drag it into Applications, then add a model API key in Settings.",
+    "dl.mac.desc":
+      "Signed and notarized for macOS. Drag into Applications and add a model API key.",
     "dl.mac.btn": "Download for macOS",
     "dl.win.desc": "Run the installer, then add a model API key in Settings.",
     "dl.win.btn": "Download for Windows",
+    "dl.win.first": "If SmartScreen blocks the first run, click More info → Run anyway.",
     "dl.linux.h": "Linux server",
     "dl.linux.sub": "Docker image · x86_64 / arm64",
     "dl.copy": "Copy",
@@ -305,7 +353,8 @@ const I18N = {
     "dl.deploy": "Deploy guide",
     "dl.deployHref":
       "https://github.com/riot-org/Riot/blob/master/README.en.md#linux-server",
-    "dl.note": "Source-available. Free for personal and noncommercial use; commercial use needs a separate license.",
+    "dl.note":
+      "Source-available. Free for personal and noncommercial use; commercial use needs a separate license.",
     "dl.source": "Source and build notes",
     "os.mac.label": "Download for macOS",
     "os.mac.meta": ".dmg · Apple Silicon only",
@@ -317,7 +366,7 @@ const I18N = {
       "The macOS build only supports Apple Silicon (M1 and later). It does not run on Intel Macs.",
     "os.win.note": "The Windows installer is for x64 machines.",
     size: "about {n} MB",
-    "footer.tag": "Yours to choose. Yours to keep.",
+    "footer.tag": "A powerful, easy-to-use harness.",
     "footer.nav": "Resources",
     "footer.arch": "Architecture",
     "footer.releases": "Releases",
@@ -353,6 +402,9 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    el.setAttribute("title", t(el.dataset.i18nTitle));
+  });
   document.querySelectorAll("[data-i18n-href]").forEach((el) => {
     el.href = t(el.dataset.i18nHref);
   });
@@ -383,6 +435,24 @@ function setLang(lang) {
   applyI18n();
   applyOS();
   initDownloadMeta();
+  syncDemoLang(lang, false);
+}
+
+function syncDemoLang(lang, initial) {
+  const frame = document.getElementById("riot-demo-frame");
+  if (!frame) return;
+  if (initial) {
+    const targetSrc = `demo/index.html?lang=${lang}`;
+    if (frame.getAttribute("src") !== targetSrc) {
+      frame.setAttribute("src", targetSrc);
+    }
+    return;
+  }
+  try {
+    frame.contentWindow?.postMessage({ type: "riot-demo-lang", lang }, "*");
+  } catch {
+    /* ignore */
+  }
 }
 
 function initI18n() {
@@ -390,6 +460,36 @@ function initI18n() {
     btn.addEventListener("click", () => setLang(btn.dataset.setLang));
   });
   applyI18n();
+  syncDemoLang(currentLang(), true);
+}
+
+/* ---------- 鼠标追光边框 ---------- */
+function initSpotlight() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let active = null;
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      const card = e.target.closest?.(".spotlight-card");
+      if (!card) {
+        active = null;
+        return;
+      }
+      active = card;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "pointerleave",
+    () => {
+      active = null;
+    },
+    { passive: true },
+  );
+  void active;
 }
 
 /** 全站统一版本号，注入 HTML 里所有 .js-version 占位。拉到最新 Release 后再改。 */
@@ -611,9 +711,10 @@ function initReveal() {
   const groups = [
     ".product-preview",
     ".section-heading",
+    ".harness-card",
+    ".dev-card",
     ".capability-gallery > .capability",
     ".principles > article",
-    ".permission-example",
     ".download-heading",
     ".dl-grid > .dl-card",
     ".dl-server",
@@ -663,7 +764,47 @@ function initCopy() {
   });
 }
 
+function initDemoScale() {
+  const screen = document.getElementById("mac-screen");
+  const viewport = document.getElementById("mac-viewport");
+  if (!screen || !viewport) return;
+
+  const LOGICAL_W = 1440;
+  const apply = () => {
+    const w = screen.clientWidth;
+    if (window.innerWidth <= 640 || w <= 0) {
+      viewport.style.transform = "";
+      return;
+    }
+    const scale = w / LOGICAL_W;
+    viewport.style.transform = `scale(${scale})`;
+  };
+
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(apply);
+    ro.observe(screen);
+  }
+  window.addEventListener("resize", apply, { passive: true });
+  apply();
+}
+
+function initMacClock() {
+  const el = document.getElementById("mac-clock");
+  if (!el) return;
+  const update = () => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    el.textContent = `${hh}:${mm}`;
+  };
+  update();
+  window.setInterval(update, 30_000);
+}
+
 initI18n();
+initDemoScale();
+initMacClock();
+initSpotlight();
 applyOS();
 initDownloads();
 initNav();

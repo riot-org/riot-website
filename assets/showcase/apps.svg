@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <title>应用示意：存下来的小工具排在应用库里，一句话就能接着改</title>
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0" r="1">
+      <stop offset="0" stop-color="#1f211f" />
+      <stop offset="1" stop-color="#111211" />
+    </radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.5" fill="#fff" fill-opacity="0.05" />
+    </pattern>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ee735a" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#ee735a" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .m { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)" />
+  <rect width="1600" height="1000" fill="url(#dots)" />
+
+  <rect x="120.5" y="100.5" width="1359" height="799" rx="26" fill="#1a1b1a" stroke="#30332f" />
+  <text class="t" x="176" y="186" font-size="40" font-weight="600" fill="#ecede9">应用</text>
+  <text class="t" x="176" y="228" font-size="24" fill="#6d716b">回答里的组件，存下来天天用</text>
+  <rect x="1220" y="150" width="204" height="56" rx="28" fill="#ecede9" />
+  <text class="t" x="1322" y="187" text-anchor="middle" font-size="26" font-weight="500" fill="#151615">+ 新建应用</text>
+  <path d="M121 260.5H1479" stroke="#2a2d2a" />
+
+  <!-- 卡片 1：看盘 -->
+  <rect x="176.5" y="296.5" width="391" height="351" rx="20" fill="#1f201f" stroke="#33362f" />
+  <rect x="177" y="297" width="390" height="176" rx="19.5" fill="#151615" />
+  <path d="M177 452.5H567" stroke="#2a2d2a" />
+  <path d="M206 430 L252 402 L296 414 L340 370 L384 384 L428 340 L472 352 L516 318 L540 326 L540 452 L206 452 Z" fill="url(#area)" />
+  <polyline points="206,430 252,402 296,414 340,370 384,384 428,340 472,352 516,318 540,326" stroke="#ee735a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+  <polyline points="206,420 252,412 296,404 340,392 384,382 428,370 472,360 516,348 540,342" stroke="#8a8e88" stroke-width="2.5" stroke-dasharray="8 8" fill="none" />
+  <text class="t" x="204" y="522" font-size="30" font-weight="500" fill="#ecede9">看盘程序</text>
+  <text class="t" x="204" y="560" font-size="22" fill="#8a8e88">自选股行情和 20 日均线</text>
+  <rect x="204" y="590" width="104" height="36" rx="18" fill="#6cc48a" fill-opacity="0.14" />
+  <circle cx="226" cy="608" r="6" fill="#6cc48a" />
+  <text class="t" x="270" y="616" text-anchor="middle" font-size="20" fill="#6cc48a">运行中</text>
+  <text class="t" x="540" y="616" text-anchor="end" font-size="20" fill="#6d716b">刚刚</text>
+
+  <!-- 卡片 2：周报 -->
+  <rect x="604.5" y="296.5" width="391" height="351" rx="20" fill="#1f201f" stroke="#33362f" />
+  <rect x="605" y="297" width="390" height="176" rx="19.5" fill="#151615" />
+  <path d="M605 452.5H995" stroke="#2a2d2a" />
+  <rect x="648" y="392" width="36" height="60" rx="6" fill="#3a3d39" />
+  <rect x="704" y="364" width="36" height="88" rx="6" fill="#3a3d39" />
+  <rect x="760" y="380" width="36" height="72" rx="6" fill="#3a3d39" />
+  <rect x="816" y="336" width="36" height="116" rx="6" fill="#ee735a" />
+  <rect x="872" y="356" width="36" height="96" rx="6" fill="#3a3d39" />
+  <rect x="928" y="372" width="36" height="80" rx="6" fill="#3a3d39" />
+  <text class="t" x="632" y="522" font-size="30" font-weight="500" fill="#ecede9">提交周报</text>
+  <text class="t" x="632" y="560" font-size="22" fill="#8a8e88">按仓库汇总本周提交</text>
+  <text class="t" x="968" y="616" text-anchor="end" font-size="20" fill="#6d716b">昨天</text>
+
+  <!-- 卡片 3：番茄钟 -->
+  <rect x="1032.5" y="296.5" width="391" height="351" rx="20" fill="#1f201f" stroke="#33362f" />
+  <rect x="1033" y="297" width="390" height="176" rx="19.5" fill="#151615" />
+  <circle cx="1228" cy="385" r="58" stroke="#2e312e" stroke-width="10" />
+  <path d="M1228 327 A58 58 0 1 1 1171 397" stroke="#ee735a" stroke-width="10" stroke-linecap="round" fill="none" />
+  <text class="m" x="1228" y="396" text-anchor="middle" font-size="30" fill="#ecede9">18:24</text>
+  <text class="t" x="1060" y="522" font-size="30" font-weight="500" fill="#ecede9">番茄钟</text>
+  <text class="t" x="1060" y="560" font-size="22" fill="#8a8e88">倒计时显示在菜单栏</text>
+  <rect x="1060" y="590" width="104" height="36" rx="18" fill="#242624" stroke="#33362f" />
+  <text class="t" x="1112" y="616" text-anchor="middle" font-size="20" fill="#c9ccc6">待确认</text>
+  <text class="t" x="1396" y="616" text-anchor="end" font-size="20" fill="#6d716b">3 天前</text>
+
+  <!-- 一句话接着改 -->
+  <rect x="824" y="690" width="600" height="64" rx="32" fill="#2a2c2a" />
+  <text class="t" x="1396" y="731" text-anchor="end" font-size="25" fill="#ecede9">给看盘程序加一条 60 日均线</text>
+
+  <rect x="176.5" y="782.5" width="1247" height="79" rx="18" fill="#1f201f" stroke="#33362f" />
+  <rect x="204" y="804" width="36" height="36" rx="10" fill="#ee735a" fill-opacity="0.16" />
+  <path d="M213 822 L220 829 L232 815" stroke="#ee735a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text class="t" x="262" y="831" font-size="25" fill="#ecede9">看盘程序已更新</text>
+  <text class="t" x="470" y="831" font-size="22" fill="#6d716b">加了 60 日均线</text>
+  <rect x="1148.5" y="800.5" width="111" height="43" rx="21.5" fill="#242624" stroke="#33362f" />
+  <text class="t" x="1204" y="830" text-anchor="middle" font-size="22" fill="#c9ccc6">撤销</text>
+  <rect x="1276" y="800" width="120" height="44" rx="22" fill="#ecede9" />
+  <text class="t" x="1336" y="830" text-anchor="middle" font-size="22" font-weight="500" fill="#151615">打开</text>
+</svg>

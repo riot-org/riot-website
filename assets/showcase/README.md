@@ -4,6 +4,7 @@
 
 | 能力          | 示意插画            |
 | ------------- | ------------------- |
+| 应用          | apps.svg            |
 | 远程连接      | remote-access.svg   |
 | 多 Agent 协作 | multi-agent.svg     |
 | 定时任务      | scheduled-tasks.svg |
