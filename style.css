@@ -48,7 +48,11 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 24px);
+  scroll-padding-top: var(--nav-h);
+}
+html.is-snap-mode {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--nav-h);
 }
 body {
   background: var(--bg);
@@ -544,6 +548,69 @@ p {
   color: var(--faint);
   font: 12px/1.75 var(--font-mono);
 }
+.hero-screen {
+  padding: 72px 0 64px;
+}
+.hero-screen .hero-copy {
+  padding-bottom: 0;
+}
+.hero-scroll-cue {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--muted);
+  font: 500 12px/1.3 var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.hero-scroll-cue:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / 0.06);
+}
+.hero-scroll-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--accent-bright);
+  animation: cue-float 2.2s ease-in-out infinite;
+}
+@keyframes cue-float {
+  0%,
+  100% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+/* 第二屏：MacBook Pro 硬件外框 + 可接入模型条 */
+.preview-screen {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(
+      ellipse 62% 52% at 50% 42%,
+      rgb(235 90 60 / 0.07),
+      transparent 74%
+    ),
+    var(--bg);
+}
+.preview-stage {
+  padding: 44px 0 36px;
+}
+.preview-screen .model-strip {
+  border-bottom: 0;
+}
 
 /* 首屏 MacBook Pro 硬件外框 + macOS 桌面包裹真实可交互 Riot */
 .product-preview {
@@ -686,6 +753,7 @@ p {
   white-space: nowrap;
 }
 .mac-live-pill {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -696,7 +764,19 @@ p {
   font: 500 11.5px/1.2 var(--font-mono);
   color: #b7f5cc;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.mac-live-pill:hover {
+  background: rgb(74 222 128 / 0.16);
+  border-color: rgb(74 222 128 / 0.4);
+}
+.mac-live-pill:focus-visible {
+  outline: 2px solid rgb(235 90 60 / 0.72);
+  outline-offset: 2px;
 }
 .mac-live-dot {
   width: 6px;
@@ -704,6 +784,22 @@ p {
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 7px rgb(74 222 128 / 0.85);
+}
+.mac-device.is-interactive .mac-live-pill {
+  background: rgb(235 90 60 / 0.16);
+  border-color: rgb(235 90 60 / 0.42);
+  color: #ffd4ca;
+}
+.mac-device.is-interactive .mac-live-pill:hover {
+  background: rgb(235 90 60 / 0.24);
+  border-color: rgb(235 90 60 / 0.6);
+}
+.mac-device.is-interactive .mac-live-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px rgb(235 90 60 / 0.9);
+}
+.mac-device.is-interactive .mac-screen {
+  box-shadow: inset 0 0 0 1px rgb(235 90 60 / 0.36);
 }
 .mac-tray-icon {
   width: 15px;
@@ -751,6 +847,80 @@ p {
   height: 100%;
   border: 0;
   background: #181818;
+}
+.mac-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px 28px;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.18s var(--ease);
+}
+.mac-shield:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgb(235 90 60 / 0.72);
+}
+.mac-shield-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgb(14 15 18 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    0 14px 36px rgb(0 0 0 / 0.58),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f3f5f0;
+  font: 500 15px/1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+  pointer-events: none;
+}
+.mac-shield-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px rgb(235 90 60 / 0.85);
+  flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mac-shield:hover .mac-shield-pill,
+  .mac-shield:focus-visible .mac-shield-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mac-shield:hover .mac-shield-pill {
+    border-color: rgb(235 90 60 / 0.45);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .mac-shield-pill {
+    opacity: 0.94;
+    transform: translateY(0);
+  }
+}
+.mac-device.is-interactive .mac-shield {
+  opacity: 0;
+  pointer-events: none;
 }
 .mac-base {
   position: relative;
@@ -879,39 +1049,28 @@ h2 {
   color: #7c8079;
 }
 
-/* ---------- 01 / Harness 2x2 Bento ---------- */
-.harness-section {
-  background: var(--bg);
-}
-
-/* Bento 网格通用卡片 */
-.bento-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
+/* ---------- 01 / Harness 6 核心卡片 + 横向轨道 ---------- */
 .bento-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.harness-card,
 .dev-card {
-  padding: 26px 26px 28px;
+  padding: 22px 22px 24px;
   border-radius: 20px;
 }
 .card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .card-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 9px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
   border-radius: 10px;
   background: rgb(255 255 255 / 0.04);
   border: 1px solid var(--line);
@@ -921,20 +1080,17 @@ h2 {
   font: 12px/1 var(--font-mono);
   color: var(--faint);
 }
-.harness-card h3,
 .dev-card h3 {
-  font-size: 18.5px;
+  font-size: 17.5px;
   letter-spacing: -0.01em;
 }
-.harness-card p,
 .dev-card p {
-  margin-top: 9px;
+  margin-top: 8px;
   color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.72;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-/* ---------- 02 / 功能（非对称 Bento 墙） ---------- */
 .features-section {
   background:
     radial-gradient(
@@ -952,27 +1108,161 @@ h2 {
   margin: 0 0 18px;
 }
 .dev-cards {
-  margin-bottom: 64px;
+  margin-bottom: 0;
 }
 .feature-kicker {
   color: var(--faint);
   font: 12px/1.7 var(--font-mono);
 }
-.capability-gallery {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+.cap-carousel {
+  position: relative;
+}
+.cap-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.cap-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
 }
+.cap-bar-top .feature-group {
+  margin: 0;
+}
+.cap-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.cap-count {
+  margin-right: 4px;
+  color: var(--faint);
+  font: 500 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cap-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    opacity 0.18s,
+    transform 0.15s;
+}
+.cap-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+.cap-arrow:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.28);
+}
+.cap-arrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.cap-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.cap-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.cap-tabs::-webkit-scrollbar {
+  display: none;
+}
+.cap-tab {
+  flex: 0 0 auto;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.025);
+  color: var(--muted);
+  font: 500 13px/1.3 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.cap-tab:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / 0.05);
+}
+.cap-tab.is-active {
+  color: var(--fg);
+  border-color: rgb(235 90 60 / 0.58);
+  background: rgb(235 90 60 / 0.12);
+}
+.cap-rail-wrap {
+  position: relative;
+}
+.cap-rail-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 10px;
+  width: 48px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--bg-alt));
+  transition: opacity 0.2s;
+  z-index: 2;
+}
+.cap-rail-wrap.is-end::after {
+  opacity: 0;
+}
+.cap-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 2px 2px 10px;
+  cursor: grab;
+  outline: none;
+}
+.cap-rail::-webkit-scrollbar {
+  display: none;
+}
+.cap-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.cap-rail.is-dragging img {
+  pointer-events: none;
+}
 .capability {
-  grid-column: span 4;
+  flex: 0 0 clamp(350px, 43%, 470px);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 10px 10px 28px;
-  border-radius: 22px;
-}
-.capability.capability-featured {
-  grid-column: span 6;
+  padding: 10px 10px 22px;
+  border-radius: 20px;
 }
 .capability-heading {
   display: flex;
@@ -980,18 +1270,18 @@ h2 {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 16px;
-  padding: 12px 14px 14px;
+  padding: 10px 12px 12px;
 }
 .capability-heading h3 {
   color: var(--accent-bright);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 .capability-media {
   aspect-ratio: 16 / 10;
   background: #0c0d10;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 14px;
   overflow: hidden;
 }
 .capability-media img {
@@ -1004,25 +1294,48 @@ h2 {
   transform: scale(1.025);
 }
 .capability h4 {
-  margin-top: 22px;
-  padding-inline: 14px;
-  font-size: 19px;
-  line-height: 1.4;
-}
-.capability.capability-featured h4 {
-  font-size: 22px;
+  margin-top: 16px;
+  padding-inline: 12px;
+  font-size: 17.5px;
+  line-height: 1.38;
 }
 .capability > p {
-  margin-top: 9px;
-  padding-inline: 14px;
+  margin-top: 7px;
+  padding-inline: 12px;
   color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.8;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.cap-progress {
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+.cap-progress-bar {
+  display: block;
+  width: 12.5%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 0.22s var(--ease);
 }
 
-/* ---------- 03 / 安全边界 ---------- */
+/* ---------- 02 / 延伸能力独立一屏 ---------- */
+.capabilities-section {
+  background:
+    radial-gradient(
+      ellipse 64% 44% at 22% 0%,
+      rgb(235 90 60 / 0.06),
+      transparent 72%
+    ),
+    var(--bg);
+}
+
+/* ---------- 02 / 安全边界 ---------- */
 .security-section {
-  background: var(--bg);
+  background: var(--bg-alt);
 }
 .principles {
   border-top: 1px solid var(--line);
@@ -1057,7 +1370,7 @@ h2 {
   font-size: 14.5px;
 }
 
-/* ---------- 04 / 下载 ---------- */
+/* ---------- 03 / 下载 ---------- */
 .download-section {
   background:
     radial-gradient(
@@ -1065,7 +1378,7 @@ h2 {
       rgb(235 90 60 / 0.08),
       transparent 70%
     ),
-    var(--bg-alt);
+    var(--bg);
 }
 .download-heading {
   display: flex;
@@ -1301,6 +1614,200 @@ h2 {
   transform: none;
 }
 
+/* ---------- 桌面端原生吸附滚屏（一屏一吸附，不卡半屏） ---------- */
+.page-dots {
+  display: none;
+}
+html.is-snap-mode .snap-screen {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+html.is-snap-mode .hero-screen {
+  position: relative;
+  padding: 28px 0 72px;
+}
+html.is-snap-mode .hero-scroll-cue {
+  display: inline-flex;
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+}
+html.is-snap-mode .preview-screen {
+  padding: 0;
+  justify-content: space-between;
+}
+html.is-snap-mode .preview-stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0 12px;
+}
+html.is-snap-mode .preview-screen .mac-device {
+  width: min(100%, max(640px, calc((100vh - 204px) * 1.6)), 1110px);
+  width: min(100%, max(640px, calc((100dvh - 204px) * 1.6)), 1110px);
+}
+html.is-snap-mode .preview-screen .model-inner {
+  padding-block: 13px;
+}
+html.is-snap-mode .section.snap-screen {
+  padding-block: 36px;
+}
+html.is-snap-mode .section.snap-screen .section-heading {
+  margin-bottom: 34px;
+}
+html.is-snap-mode .principles article {
+  padding: 22px 14px;
+}
+html.is-snap-mode .download-section {
+  min-height: calc(100vh - var(--nav-h) - 104px);
+  min-height: calc(100dvh - var(--nav-h) - 104px);
+  padding-block: 18px;
+}
+html.is-snap-mode .download-heading .eyebrow {
+  margin-bottom: 6px;
+}
+html.is-snap-mode .download-heading h2 {
+  font-size: 38px;
+}
+html.is-snap-mode .download-detect {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+html.is-snap-mode .dl-card {
+  padding: 18px 22px;
+}
+html.is-snap-mode .dl-recommend {
+  top: 18px;
+  right: 20px;
+}
+html.is-snap-mode .dl-os-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+html.is-snap-mode .dl-heading h3 {
+  font-size: 21px;
+}
+html.is-snap-mode .dl-desc {
+  margin: 10px 0 14px;
+  font-size: 14px;
+}
+html.is-snap-mode .dl-meta {
+  margin-top: 8px;
+  min-height: 18px;
+}
+html.is-snap-mode .dl-first {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+html.is-snap-mode .dl-server {
+  margin-top: 12px;
+  padding: 14px 22px;
+}
+html.is-snap-mode .download-notes {
+  margin-top: 12px;
+}
+html.is-snap-mode .footer {
+  padding-top: 16px;
+}
+html.is-snap-mode .footer-main {
+  align-items: center;
+  padding-bottom: 12px;
+}
+html.is-snap-mode .footer-main > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+html.is-snap-mode .footer-main > div > p {
+  margin-top: 0;
+}
+html.is-snap-mode .footer-main nav {
+  padding-top: 0;
+}
+html.is-snap-mode .footer-bottom {
+  padding-block: 10px;
+}
+html.is-snap-mode .page-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.page-dot {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.page-dot:focus-visible {
+  outline: none;
+}
+.page-dot:focus-visible .page-dot-pip {
+  box-shadow:
+    0 0 0 2px #08090a,
+    0 0 0 4px var(--accent-bright);
+}
+.page-dot-label {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(14 15 18 / 0.88);
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font: 500 11.5px/1.2 var(--font-mono);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+.page-dot:hover .page-dot-label,
+.page-dot:focus-visible .page-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+.page-dot-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.24);
+  transition:
+    height 0.28s var(--ease),
+    background-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+.page-dot:hover .page-dot-pip {
+  background: rgb(255 255 255 / 0.6);
+}
+.page-dot.is-active .page-dot-pip {
+  height: 22px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px rgb(235 90 60 / 0.72);
+}
+@media (max-width: 1280px) {
+  html.is-snap-mode .page-dots {
+    right: 10px;
+  }
+}
+
 /* ---------- 响应式 ---------- */
 @media (min-width: 1600px) {
   .container {
@@ -1347,13 +1854,6 @@ h2 {
   .bento-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .capability,
-  .capability.capability-featured {
-    grid-column: span 6;
-  }
-  .capability-heading .feature-kicker {
-    display: none;
-  }
   .dl-server {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -1374,11 +1874,6 @@ h2 {
 }
 @media (max-width: 860px) {
   .security-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 760px) {
-  .bento-2 {
     grid-template-columns: 1fr;
   }
 }
@@ -1411,6 +1906,9 @@ h2 {
   }
   .hero {
     padding: 48px 0 60px;
+  }
+  .preview-stage {
+    padding: 32px 0 24px;
   }
   .hero-bg {
     background-size: 40px 40px;
@@ -1485,27 +1983,27 @@ h2 {
   .bento-3 {
     grid-template-columns: 1fr;
   }
-  .capability,
-  .capability.capability-featured {
-    grid-column: span 12;
-    padding: 8px 8px 24px;
-    border-radius: 20px;
+  .cap-rail-wrap::after {
+    display: none;
+  }
+  .capability {
+    flex: 0 0 84%;
+    padding: 8px 8px 18px;
+    border-radius: 18px;
   }
   .capability-heading {
-    padding: 10px 12px 12px;
-  }
-  .capability-heading .feature-kicker {
-    display: inline;
+    padding: 8px 10px 10px;
   }
   .capability-media {
-    border-radius: 13px;
+    border-radius: 12px;
   }
   .capability h4 {
-    margin-top: 18px;
-    padding-inline: 12px;
+    margin-top: 14px;
+    padding-inline: 10px;
+    font-size: 16.5px;
   }
   .capability > p {
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
   .principles article {
     gap: 16px;
@@ -1613,6 +2111,23 @@ h2 {
   }
   .mac-window-body {
     height: 500px;
+  }
+  .mac-device.is-interactive .mac-live-pill {
+    display: inline-flex;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .mac-shield {
+    padding: 0 12px 16px;
+  }
+  .mac-shield-pill {
+    padding: 8px 14px;
+    font-size: 12.5px;
+    gap: 8px;
+  }
+  .mac-shield-dot {
+    width: 6px;
+    height: 6px;
   }
 }
 @media (max-width: 360px) {

@@ -40,7 +40,6 @@ const I18N = {
     skip: "跳到主要内容",
     "nav.home": "Riot 首页",
     "nav.primary": "主导航",
-    "nav.features": "功能",
     "nav.security": "安全",
     "nav.mobile": "移动端导航",
     "nav.download": "下载 Riot",
@@ -56,92 +55,76 @@ const I18N = {
     "hero.see": "查看功能",
     "hero.meta": "macOS · Windows · Linux 服务器",
     "hero.demoHint": "在线交互预览",
+    "hero.demoActive": "交互中 · 移出恢复滚动",
+    "hero.demoActiveTouch": "退出交互",
+    "hero.shieldHint": "点击进入交互 · 移出恢复页面滚动",
+    "hero.shieldAria": "点击进入 Riot 交互预览",
+    "hero.scrollCue": "向下体验实时预览",
+    "pager.aria": "页面区块导航",
+    "pager.hero": "首页",
+    "pager.preview": "交互预览",
+    "pager.harness": "核心架构",
+    "pager.capabilities": "延伸能力",
+    "pager.security": "安全边界",
+    "pager.download": "下载",
     "hero.demoFull": "全屏打开",
     "hero.demoTitle": "Riot 工作空间交互预览",
     "hero.caption": "Riot 工作空间界面",
     "models.aria": "支持的模型服务",
     "models.label": "可接入",
     "harness.eyebrow": "01 / Harness",
-    "harness.title": "模型再强，跑不稳也白搭。",
-    "harness.sub": "上下文、进程隔离、多模型适配，都在 Rust 内核里做实了。",
-    "h.ctx.h": "上下文与费用可控",
-    "h.ctx.p":
-      "快到窗口上限时自动压缩，工具按需加载，超长终端输出先裁剪再送给模型。侧边圆环实时显示各类内容占比和当前会话花费。",
-    "h.recover.h": "内核独立进程，断了不丢现场",
-    "h.recover.p":
-      "流式输出中途断连自动重发，工具报错原样回传给模型继续修。Rust 内核与前端窗口分进程运行，内核异常退出不会带崩界面，发下一条消息自动拉起。",
-    "h.models.h": "多模型原生适配，会话中途可切",
-    "h.models.p":
-      "同时支持 Anthropic 和 OpenAI 兼容协议，针对 DeepSeek 等模型单独调过提示词与参数。思考力度和识图能力按模型配置，会话中途换模型也不丢上下文。",
+    "harness.title": "稳在 Rust 内核，",
+    "harness.sub": "顺在完整工作流。",
+    "h.core.h": "Rust 独立内核与上下文可控",
+    "h.core.p": "自动压缩、费用透明，断线续跑且不崩界面。",
+    "h.models.h": "多模型原生适配",
+    "h.models.p": "兼容 Anthropic / OpenAI / Ollama，中途换模型不丢现场。",
+    "h.lsp.h": "LSP 闭环与 Worktree 回退",
+    "h.lsp.p": "复用本机语言服务当场修报错，随时分叉或回退文件。",
     "h.ask.h": "Plan 规划与人工接管",
-    "h.ask.p":
-      "大改动先切 Plan 模式只读调研、写方案，批准后再改文件。遇到需要拿主意的分叉，回合自动挂起并在对话里给出选项，你拍板后继续执行。",
-    "features.eyebrow": "02 / 功能",
-    "features.title": "以写代码为核心，",
-    "features.sub": "也覆盖浏览器操作、小应用与无人值守运行。",
-    "group.code": "核心开发工作流",
-    "code.lsp.h": "代码智能（LSP）",
-    "code.lsp.p":
-      "直接复用本机装好的 rust-analyzer、TypeScript、pyright 语言服务器，查定义、找引用、看类型。改文件前核对原文，改完立刻把新增报错回传给模型当场修掉。",
-    "code.fork.h": "分叉、Worktree 与文件回退",
-    "code.fork.p":
-      "想换方案试试，从任意一条消息分叉出新会话，可选放进独立的 git worktree 互不干扰；改坏了直接把文件退回到任意一步之前。",
-    "code.gh.h": "GitHub PR 与 CI 闭环",
-    "code.gh.p":
-      "调用 gh 开 PR、拉取失败的 CI 日志定位修复、逐条处理 Review 评论。在 PR 上发回复之前，先把草稿给你确认。",
-    "code.mem.h": "按项目自动记忆",
-    "code.mem.p":
-      "你纠正过的做法和项目规范会按仓库记下来，下次会话自动带上。所有记忆条目都在设置里可见、可改、可删。",
-    "code.rich.h": "可交互的富输出",
-    "code.rich.p":
-      "回答里的 HTML 和 SVG 组件直接渲染交互；代码块里的命令一键执行，补丁一键应用到文件，公式用 KaTeX 排版。",
-    "code.cli.h": "命令行、CI 与扩展生态",
-    "code.cli.p":
-      "riot exec 不开界面跑完任务就退出，支持管道输入、JSON 事件流和标准退出码，直接接脚本或 CI。同时支持 MCP、Skills、插件、Hooks 与斜杠命令扩展。",
+    "h.ask.p": "大改动先审方案再动手，关键分叉挂起等你拍板。",
+    "h.gh.h": "GitHub PR 与项目记忆",
+    "h.gh.p": "开 PR、追 CI、回 Review 先给草稿，按仓库记住规范。",
+    "h.cli.h": "CLI 与扩展生态",
+    "h.cli.p": "riot exec 接脚本和 CI，原生支持 MCP、Skills、插件与 Hooks。",
     "group.more": "桌面与服务器延伸能力",
+    "cap.prev": "上一项",
+    "cap.next": "下一项",
     "cap.apps.h": "本地小应用",
     "cap.apps.alt": "应用示意：存下来的小工具排在应用库里，一句话就能接着改",
     "cap.apps.h4": "把回答里的交互组件存成长期工具",
-    "cap.apps.p":
-      "回答里的 HTML/SVG 组件点一下「存为应用」即可常驻应用库。需要加功能直接说一句让 Riot 接着改，改坏了一步撤销；支持挂后台服务、显示菜单栏状态，也能导出发给别人。",
+    "cap.apps.p": "点一下存进应用库，随时一句话继续迭代或一键撤销。",
     "cap.browser.h": "内置浏览器",
     "cap.browser.alt": "内置浏览器示意：Agent 在页面中导航、填表与点击，步骤同步显示",
     "cap.browser.h4": "自带 Chromium，页面操作全程可见",
-    "cap.browser.p":
-      "内置完整 Chromium，导航、点击、填表、截图、执行 JS 都在侧边面板实时可见。想改页面上某个位置，直接点选元素，DOM 结构和选择器自动附进对话。",
+    "cap.browser.p": "侧边栏实时看页面，直接点选 DOM 元素附进对话修改。",
     "cap.multi.h": "多 Agent 协作",
     "cap.multi.alt": "多 Agent 协作示意：主任务把检索、分析与实现分给三个子 Agent",
     "cap.multi.h4": "把大任务拆给后台子 Agent 并行跑",
-    "cap.multi.p":
-      "主任务把代码检索、日志分析与实现拆给多个子 Agent 在后台并行推进，结果汇总回同一个工作空间。",
+    "cap.multi.p": "检索、分析与实现拆分并行推进，结果自动汇总回当前会话。",
     "cap.remote.h": "远程连接",
     "cap.remote.alt": "远程连接示意：手机浏览器与桌面 Riot 同步同一个会话和终端",
     "cap.remote.h4": "用手机或另一台设备的浏览器续接桌面会话",
-    "cap.remote.p":
-      "离开工位时用手机或另一台电脑连上正在运行的桌面端 Riot，对话、终端和浏览器面板实时同步，任务仍在原机器执行。",
+    "cap.remote.p": "浏览器远程连上桌面端 Riot，对话、终端与页面实时同步。",
     "cap.server.h": "Linux 服务器部署",
     "cap.server.alt":
       "服务器部署示意：用 Docker 在 Linux 服务器上运行 riot-server，再用浏览器访问",
     "cap.server.h4": "Docker 无界面运行，合上电脑继续干活",
-    "cap.server.p":
-      "提供 x86_64 / arm64 的 riot-server Docker 镜像，配合定时任务在服务器上持续运行；需要看进度或介入时用浏览器通过隧道或反代连上去。",
+    "cap.server.p": "x86_64 / arm64 容器长期驻留，随时通过隧道打开界面介入。",
     "cap.schedule.h": "定时任务",
     "cap.schedule.alt": "定时任务示意：按每日、工作日、每周或延时编排的任务列表",
     "cap.schedule.h4": "按计划自动执行，错过会补跑",
-    "cap.schedule.p":
-      "支持每日、工作日、每周、指定时间或延时触发；机器休眠错过的任务恢复后会自动补上，也可配置跳过时段。",
+    "cap.schedule.p": "按日、工作日或延时定时跑任务，休眠错过唤醒后自动补齐。",
     "cap.docs.h": "本地文档处理",
     "cap.docs.alt": "文档能力示意：一句需求生成 Word、Excel、PPT 与 PDF",
     "cap.docs.h4": "直接生成和修改 Word、Excel、PPT 与 PDF",
-    "cap.docs.p":
-      "支持新建与改写常见办公文档；安装文档运行时后，公式重算、排版渲染和结果检查全部在本机完成。",
+    "cap.docs.p": "办公文档读写、公式重算与版式检查全部在本机完成。",
     "cap.pentest.h": "授权安全测试",
     "cap.pentest.alt":
       "安全渗透示意：只对授权范围内的站点测试，结果整理成按严重度排序的报告",
     "cap.pentest.h4": "内置 Web 安全测试工具与严重度报告",
-    "cap.pentest.p":
-      "可选启用爬取、Fuzz 与密钥泄露扫描，输出带证据和修复建议的按严重度排序报告。动作严格限制在授权域名内，越界目标即使开了「全部放行」也会先拦下确认。",
-    "security.eyebrow": "03 / 安全",
+    "cap.pentest.p": "限定授权域名做爬取、Fuzz 与密钥扫描，越界访问必先拦截确认。",
+    "security.eyebrow": "02 / 安全",
     "security.line1": "在自己机器上跑命令，",
     "security.line2": "先把边界划清楚。",
     "sec.data.h": "数据直连模型，无第三方中转",
@@ -162,7 +145,7 @@ const I18N = {
     "sec.exec.h": "无头模式默认拒绝越权",
     "sec.exec.p":
       "通过 riot exec 在脚本或 CI 里无人值守运行时，本该由人确认的操作一律拒绝并告知模型，退出前在 stderr 列出所有被拒项。",
-    "download.eyebrow": "04 / 下载",
+    "download.eyebrow": "03 / 下载",
     "download.title": "下载 Riot",
     "download.detect": "选择你的系统。",
     "download.recommend": "为你推荐",
@@ -205,7 +188,6 @@ const I18N = {
     skip: "Skip to content",
     "nav.home": "Riot home",
     "nav.primary": "Primary",
-    "nav.features": "Features",
     "nav.security": "Security",
     "nav.mobile": "Mobile",
     "nav.download": "Download",
@@ -222,98 +204,74 @@ const I18N = {
     "hero.see": "See features",
     "hero.meta": "macOS · Windows · Linux server",
     "hero.demoHint": "Live Preview",
+    "hero.demoActive": "Interactive · Move out to scroll",
+    "hero.demoActiveTouch": "Exit preview",
+    "hero.shieldHint": "Click to interact · Move out to scroll page",
+    "hero.shieldAria": "Click to interact with Riot preview",
+    "hero.scrollCue": "Scroll to live preview",
+    "pager.aria": "Page sections",
+    "pager.hero": "Home",
+    "pager.preview": "Preview",
+    "pager.harness": "Core",
+    "pager.capabilities": "Features",
+    "pager.security": "Security",
+    "pager.download": "Download",
     "hero.demoFull": "Open fullscreen",
     "hero.demoTitle": "Riot workspace interactive preview",
     "hero.caption": "Riot workspace",
     "models.aria": "Supported model providers",
     "models.label": "Works with",
     "harness.eyebrow": "01 / Harness",
-    "harness.title": "Good models still fail in a weak harness.",
-    "harness.sub":
-      "Context, process isolation, and model adapters handled in the Rust core.",
-    "h.ctx.h": "Context and cost visibility",
-    "h.ctx.p":
-      "Compacts automatically near the context limit, loads tools on demand, and trims long terminal output before sending it to the model. The context ring breaks down token usage and session cost.",
-    "h.recover.h": "Isolated kernel and crash recovery",
-    "h.recover.p":
-      "Cut-off streams retry automatically and tool errors feed back into the turn. The Rust kernel and UI window run as separate processes—if the kernel crashes, the window stays open and the next message restarts it.",
-    "h.models.h": "Multi-model adapters, switchable mid-session",
-    "h.models.p":
-      "Supports Anthropic and OpenAI-compatible APIs, with prompts and parameters tuned for models like DeepSeek. Configure reasoning effort and vision per model, and switch models mid-session without losing context.",
-    "h.ask.h": "Plan mode and explicit handoffs",
-    "h.ask.p":
-      "Switch to Plan mode to inspect code and draft a plan without modifying files until you approve. When a decision is yours, the turn pauses with options in chat and resumes once you pick.",
-    "features.eyebrow": "02 / Features",
-    "features.title": "Built for software engineering,",
-    "features.sub": "with browser automation, local apps, and unattended runs.",
-    "group.code": "Core coding workflow",
-    "code.lsp.h": "Code intelligence (LSP)",
-    "code.lsp.p":
-      "Uses your local rust-analyzer, TypeScript, or pyright server for definitions, references, and types. Edits are verified against the file first, and new diagnostics go straight back to the model to fix.",
-    "code.fork.h": "Fork, worktrees, and file rewind",
-    "code.fork.p":
-      "Try an alternate approach by forking from any message, optionally in an isolated git worktree. If an edit goes sideways, roll files back to before any step.",
-    "code.gh.h": "GitHub PR and CI loop",
-    "code.gh.p":
-      "Uses gh to open PRs, read failing CI logs and fix them, and work through review comments. Any PR reply is shown as a draft before posting.",
-    "code.mem.h": "Per-project memory",
-    "code.mem.p":
-      "Corrections and project conventions are saved per repository and loaded into future sessions. Every entry can be inspected, edited, or deleted in Settings.",
-    "code.rich.h": "Interactive output",
-    "code.rich.p":
-      "HTML and SVG widgets render live inside chat. Run command blocks in one click, apply diff patches directly to files, and read math typeset with KaTeX.",
-    "code.cli.h": "CLI, CI, and extensions",
-    "code.cli.p":
-      "riot exec runs a single task headless with pipe input, JSON event output, and standard exit codes for scripts and CI. Extend the workflow with MCP, skills, plugins, hooks, and slash commands.",
+    "harness.title": "Solid Rust core,",
+    "harness.sub": "built for real workflows.",
+    "h.core.h": "Rust kernel & context control",
+    "h.core.p": "Auto-compacts near limits, tracks cost, reconnects cleanly, and isolates crashes.",
+    "h.models.h": "Multi-model adapters",
+    "h.models.p": "Anthropic, OpenAI, and Ollama supported—switch models mid-session without losing context.",
+    "h.lsp.h": "LSP loop & worktree rewind",
+    "h.lsp.p": "Uses local language servers to catch errors immediately, with branching worktrees and file rewind.",
+    "h.ask.h": "Plan mode & handoffs",
+    "h.ask.p": "Inspect code and review a plan before edits; pause on decisions until you pick an option.",
+    "h.gh.h": "GitHub PRs & project memory",
+    "h.gh.p": "Open PRs, fix CI, draft review replies with gh, and keep per-repo conventions automatically.",
+    "h.cli.h": "CLI & full extensibility",
+    "h.cli.p": "Run headless jobs in scripts or CI with riot exec, plus MCP, skills, plugins, and hooks.",
     "group.more": "Beyond the editor",
+    "cap.prev": "Previous",
+    "cap.next": "Next",
     "cap.apps.h": "Local apps",
     "cap.apps.alt": "Apps: saved tools in the app library, updated with one sentence",
     "cap.apps.h4": "Save generated widgets as reusable tools",
-    "cap.apps.p":
-      "Click Save as app on any interactive widget to keep it in your library. Ask Riot to iterate on it anytime with one-step undo. Apps can run a background service, show menu bar status, and export for sharing.",
+    "cap.apps.p": "Pin chat widgets to your library, iterate in chat, or undo in one click.",
     "cap.browser.h": "Built-in browser",
-    "cap.browser.alt":
-      "Built-in browser: the agent navigates, fills forms, and clicks, with each step shown",
+    "cap.browser.alt": "Built-in browser: the agent navigates, fills forms, and clicks, with each step shown",
     "cap.browser.h4": "Embedded Chromium with element picking",
-    "cap.browser.p":
-      "Built-in Chromium lets the agent navigate, click, fill forms, take screenshots, and run JS right in the side panel. Click any page element to attach its DOM structure and selector directly to chat.",
+    "cap.browser.p": "Watch Chromium live in the side panel and click elements to attach DOM context.",
     "cap.multi.h": "Multi-agent",
-    "cap.multi.alt":
-      "Multi-agent: the main task splits search, analysis, and implementation across three sub-agents",
+    "cap.multi.alt": "Multi-agent: the main task splits search, analysis, and implementation across three sub-agents",
     "cap.multi.h4": "Fan out subtasks to background sub-agents",
-    "cap.multi.p":
-      "The main task delegates search, analysis, and implementation to background sub-agents and merges their results back into the same workspace.",
+    "cap.multi.p": "Split search, logs, and coding across background sub-agents into one workspace.",
     "cap.remote.h": "Remote access",
-    "cap.remote.alt":
-      "Remote access: a phone browser and desktop Riot share one session and terminal",
+    "cap.remote.alt": "Remote access: a phone browser and desktop Riot share one session and terminal",
     "cap.remote.h4": "Continue a desktop session from another browser",
-    "cap.remote.p":
-      "Connect to a running desktop Riot instance from your phone or another machine. Chat, terminal, and browser panels stay in sync while execution remains on the host.",
+    "cap.remote.p": "Connect from any phone or laptop with live chat, terminal, and browser sync.",
     "cap.server.h": "Linux server deploy",
-    "cap.server.alt":
-      "Server deploy: run riot-server with Docker on a Linux server, then open it in a browser",
+    "cap.server.alt": "Server deploy: run riot-server with Docker on a Linux server, then open it in a browser",
     "cap.server.h4": "Headless Docker image for 24/7 runs",
-    "cap.server.p":
-      "Run headless riot-server via Docker (x86_64 / arm64) and pair it with schedules. Connect from any browser over SSH tunnel or reverse proxy whenever you want to check in.",
+    "cap.server.p": "Run x86_64 / arm64 containers on your server and tune in over an SSH tunnel.",
     "cap.schedule.h": "Scheduled tasks",
-    "cap.schedule.alt":
-      "Schedules: a task list set to daily, weekdays, weekly, or delayed",
+    "cap.schedule.alt": "Schedules: a task list set to daily, weekdays, weekly, or delayed",
     "cap.schedule.h4": "Run recurring or delayed jobs automatically",
-    "cap.schedule.p":
-      "Schedule daily, weekday, weekly, fixed-time, or delayed runs. Missed runs are caught up automatically, with optional skip windows.",
+    "cap.schedule.p": "Run jobs daily, weekdays, or delayed, with automatic catch-up after sleep.",
     "cap.docs.h": "Local documents",
-    "cap.docs.alt":
-      "Documents: one request produces Word, Excel, PowerPoint, and PDF",
+    "cap.docs.alt": "Documents: one request produces Word, Excel, PowerPoint, and PDF",
     "cap.docs.h4": "Create and edit Word, Excel, PowerPoint, and PDF",
-    "cap.docs.p":
-      "Create or update office files from the same workspace. With the local document runtime installed, formula evaluation, layout rendering, and checks all run on your machine.",
+    "cap.docs.p": "Generate or edit office files with local formula eval and layout checks.",
     "cap.pentest.h": "Authorized security testing",
-    "cap.pentest.alt":
-      "Security testing: only authorized sites are tested, and findings are a report sorted by severity",
+    "cap.pentest.alt": "Security testing: only authorized sites are tested, and findings are a report sorted by severity",
     "cap.pentest.h4": "Built-in web security scans with scoped guards",
-    "cap.pentest.p":
-      "Optional crawl, fuzz, and secret-leak scanning that outputs severity-sorted reports with evidence and remediation notes. Requests stay strictly within authorized targets—out-of-scope hosts still prompt even in Allow-all mode.",
-    "security.eyebrow": "03 / Security",
+    "cap.pentest.p": "Run scoped crawl, fuzz, and secret scans with strict out-of-scope approval.",
+    "security.eyebrow": "02 / Security",
     "security.line1": "Local execution,",
     "security.line2": "with clear boundaries.",
     "sec.data.h": "Direct to your model provider",
@@ -334,7 +292,7 @@ const I18N = {
     "sec.exec.h": "Fail-safe headless CI",
     "sec.exec.p":
       "When riot exec runs unattended in scripts or CI, any action that would require approval is denied, reported back to the model, and summarized on stderr before exit.",
-    "download.eyebrow": "04 / Download",
+    "download.eyebrow": "03 / Download",
     "download.title": "Download Riot",
     "download.detect": "Choose your system.",
     "download.recommend": "Recommended",
@@ -711,9 +669,8 @@ function initReveal() {
   const groups = [
     ".product-preview",
     ".section-heading",
-    ".harness-card",
     ".dev-card",
-    ".capability-gallery > .capability",
+    ".cap-carousel",
     ".principles > article",
     ".download-heading",
     ".dl-grid > .dl-card",
@@ -740,7 +697,7 @@ function initReveal() {
         io.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -8% 0px" },
+    { rootMargin: "0px 0px -4% 0px" },
   );
   items.forEach((el) => io.observe(el));
 }
@@ -788,6 +745,92 @@ function initDemoScale() {
   apply();
 }
 
+function initDemoShield() {
+  const device = document.getElementById("mac-device");
+  const shield = document.getElementById("mac-shield");
+  const pill = document.getElementById("mac-live-pill");
+  const label = document.getElementById("mac-live-label");
+  if (!device || !shield || !pill || !label) return;
+
+  let active = false;
+  let leaveTimer = 0;
+
+  const isDesktopPointer = () =>
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const syncLabel = () => {
+    const key = active
+      ? isDesktopPointer()
+        ? "hero.demoActive"
+        : "hero.demoActiveTouch"
+      : "hero.demoHint";
+    label.dataset.i18n = key;
+    label.textContent = t(key);
+  };
+
+  const setInteractive = (next) => {
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = 0;
+    }
+    active = Boolean(next);
+    device.classList.toggle("is-interactive", active);
+    shield.tabIndex = active ? -1 : 0;
+    shield.setAttribute("aria-hidden", String(active));
+    pill.setAttribute("aria-pressed", String(active));
+    syncLabel();
+  };
+
+  shield.addEventListener("click", () => setInteractive(true));
+  pill.addEventListener("click", () => setInteractive(!active));
+
+  device.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse" || !active) return;
+    window.clearTimeout(leaveTimer);
+    leaveTimer = window.setTimeout(() => {
+      leaveTimer = 0;
+      setInteractive(false);
+    }, 350);
+  });
+
+  device.addEventListener("pointerenter", () => {
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = 0;
+    }
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (active && !device.contains(e.target)) setInteractive(false);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && active) setInteractive(false);
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!active) return;
+      const r = device.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80) {
+        setInteractive(false);
+      }
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (active) syncLabel();
+    },
+    { passive: true },
+  );
+
+  setInteractive(false);
+}
+
 function initMacClock() {
   const el = document.getElementById("mac-clock");
   if (!el) return;
@@ -801,8 +844,266 @@ function initMacClock() {
   window.setInterval(update, 30_000);
 }
 
+/** 02 延伸能力横向滚动轨道：标签直达、箭头切换、拖拽与进度条。 */
+function initCapCarousel() {
+  const rail = document.getElementById("cap-rail");
+  const wrap = document.getElementById("cap-rail-wrap");
+  const tabsEl = document.getElementById("cap-tabs");
+  const prevBtn = document.getElementById("cap-prev");
+  const nextBtn = document.getElementById("cap-next");
+  const countEl = document.getElementById("cap-count");
+  const barEl = document.getElementById("cap-progress-bar");
+  if (!rail) return;
+
+  const cards = [...rail.querySelectorAll(".capability")];
+  const tabs = [...(tabsEl?.querySelectorAll(".cap-tab") || [])];
+  if (!cards.length) return;
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  const sync = () => {
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const x = rail.scrollLeft;
+
+    let idx = 0;
+    if (maxScroll > 4 && x >= maxScroll - 8) {
+      idx = cards.length - 1;
+    } else {
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.offsetLeft - x);
+        if (dist < bestDist) {
+          bestDist = dist;
+          idx = i;
+        }
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      const active = i === idx;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      if (active && tabsEl) {
+        const leftEdge = tab.offsetLeft;
+        const rightEdge = leftEdge + tab.offsetWidth;
+        if (leftEdge < tabsEl.scrollLeft) {
+          tabsEl.scrollLeft = Math.max(0, leftEdge - 8);
+        } else if (rightEdge > tabsEl.scrollLeft + tabsEl.clientWidth) {
+          tabsEl.scrollLeft = rightEdge - tabsEl.clientWidth + 8;
+        }
+      }
+    });
+
+    if (countEl) countEl.textContent = `${pad2(idx + 1)} / ${pad2(cards.length)}`;
+    if (prevBtn) prevBtn.disabled = x <= 4;
+    if (nextBtn) nextBtn.disabled = x >= maxScroll - 4;
+    if (wrap) wrap.classList.toggle("is-end", maxScroll <= 4 || x >= maxScroll - 8);
+
+    if (barEl) {
+      const pct = maxScroll <= 4 ? 100 : 12.5 + (x / maxScroll) * 87.5;
+      barEl.style.width = `${Math.min(100, Math.max(12.5, pct)).toFixed(2)}%`;
+    }
+  };
+
+  let rafId = 0;
+  rail.addEventListener(
+    "scroll",
+    () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        sync();
+      });
+    },
+    { passive: true },
+  );
+
+  const scrollToCard = (idx) => {
+    const target = cards[Math.max(0, Math.min(cards.length - 1, idx))];
+    if (!target) return;
+    rail.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const idx = Number(tab.dataset.capIdx);
+      if (Number.isFinite(idx)) scrollToCard(idx);
+    });
+  });
+
+  const stride = () => {
+    const cardW = cards[0]?.offsetWidth || 420;
+    const gap = 16;
+    return cardW + gap;
+  };
+  prevBtn?.addEventListener("click", () => {
+    rail.scrollBy({ left: -stride(), behavior: "smooth" });
+  });
+  nextBtn?.addEventListener("click", () => {
+    rail.scrollBy({ left: stride(), behavior: "smooth" });
+  });
+
+  rail.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      rail.scrollBy({ left: stride(), behavior: "smooth" });
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      rail.scrollBy({ left: -stride(), behavior: "smooth" });
+    }
+  });
+
+  // 鼠标按住拖拽横向滚动
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let dragging = false;
+  rail.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartScroll = rail.scrollLeft;
+    rail.classList.add("is-dragging");
+    rail.setPointerCapture(e.pointerId);
+  });
+  rail.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    rail.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    rail.classList.remove("is-dragging");
+  };
+  rail.addEventListener("pointerup", endDrag);
+  rail.addEventListener("pointercancel", endDrag);
+
+  window.addEventListener("resize", sync, { passive: true });
+  sync();
+}
+
+/** 桌面端原生 CSS Scroll Snap：保持自由顺滑滚动，松手后由浏览器原生吸附到最近整屏。 */
+function initPageSnap() {
+  const screens = [...document.querySelectorAll("[data-snap]")];
+  const dotsWrap = document.getElementById("page-dots");
+  const dots = [...document.querySelectorAll("[data-snap-dot]")];
+  const navEl = document.getElementById("nav");
+  if (!screens.length || !dotsWrap) return;
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fineQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  let rafId = 0;
+
+  const isSnapEnabled = () =>
+    window.innerWidth >= 1024 &&
+    window.innerHeight >= 680 &&
+    !reduceQuery.matches &&
+    fineQuery.matches;
+
+  const getNavH = () => navEl?.offsetHeight || 64;
+
+  const getTargetY = (idx) => {
+    const maxY = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    if (idx <= 0) return 0;
+    if (idx >= screens.length - 1) return maxY;
+    const top = Math.round(screens[idx].offsetTop - getNavH());
+    return Math.max(0, Math.min(maxY, top));
+  };
+
+  const nearestIndex = () => {
+    const y = window.scrollY;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < screens.length; i += 1) {
+      const dist = Math.abs(getTargetY(i) - y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    return best;
+  };
+
+  const setActiveDot = (idx) => {
+    dots.forEach((dot, i) => {
+      const on = i === idx;
+      dot.classList.toggle("is-active", on);
+      if (on) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+
+  const goTo = (rawIdx) => {
+    const idx = Math.max(0, Math.min(screens.length - 1, rawIdx));
+    setActiveDot(idx);
+    window.scrollTo({ top: getTargetY(idx), behavior: "smooth" });
+  };
+
+  const syncMode = () => {
+    const on = isSnapEnabled();
+    document.documentElement.classList.toggle("is-snap-mode", on);
+    dotsWrap.hidden = !on;
+    if (on) setActiveDot(nearestIndex());
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.snapDot);
+      if (Number.isFinite(idx)) goTo(idx);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!isSnapEnabled()) return;
+    const link = e.target.closest?.('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+
+    let targetIdx = -1;
+    if (hash === "#top") {
+      targetIdx = 0;
+    } else {
+      const id = hash.slice(1);
+      targetIdx = screens.findIndex((s) => s.id === id);
+    }
+    if (targetIdx < 0) return;
+
+    e.preventDefault();
+    goTo(targetIdx);
+    try {
+      window.history.replaceState(null, "", hash === "#top" ? "#top" : hash);
+    } catch {
+      /* ignore */
+    }
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!isSnapEnabled() || rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        setActiveDot(nearestIndex());
+      });
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("resize", syncMode, { passive: true });
+  reduceQuery.addEventListener?.("change", syncMode);
+  fineQuery.addEventListener?.("change", syncMode);
+  syncMode();
+}
+
 initI18n();
+initCapCarousel();
 initDemoScale();
+initDemoShield();
+initPageSnap();
 initMacClock();
 initSpotlight();
 applyOS();
