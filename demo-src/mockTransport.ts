@@ -2197,6 +2197,26 @@ class MockTransport implements Transport {
       case "app_server_scope":
         return { sandboxed: true, readsFiles: false, network: false } as T;
 
+      case "app_ai_complete": {
+        const isEnNow =
+          typeof window !== "undefined" &&
+          window.localStorage.getItem("riot.locale") === "en-US";
+        return (
+          isEnNow
+            ? "(Live Demo) In-app completion responded. Connect any model in desktop Riot for live responses."
+            : "（在线演示）应用内模型调用已响应，可在桌面版 Riot 中连接任意模型实时运行。"
+        ) as T;
+      }
+
+      case "app_use":
+      case "app_menubar_set":
+      case "app_file_write":
+      case "native_labels":
+        return undefined as T;
+
+      case "app_file_read":
+        return new ArrayBuffer(0) as T;
+
       case "schedule_list":
         return [...demoSchedules] as T;
 
@@ -2465,10 +2485,7 @@ class MockTransport implements Transport {
       case "app_opened":
       case "app_perm_ack":
       case "app_log_clear":
-      case "app_use":
-      case "app_menubar_set":
       case "notify":
-      case "native_labels":
       case "global_agents_write":
       case "project_trust_set":
       case "memory_save":
@@ -2536,12 +2553,12 @@ class MockTransport implements Transport {
         return ["claude-sonnet-4-5", "claude-opus-4-5"] as T;
 
       case "app_version":
-        return "0.1.22" as T;
+        return "0.1.23" as T;
 
       case "check_update":
         return {
-          current: "0.1.22",
-          latest: "0.1.22",
+          current: "0.1.23",
+          latest: "0.1.23",
           notes: null,
           url: "https://github.com/riot-org/Riot/releases/latest",
           newer: false,
